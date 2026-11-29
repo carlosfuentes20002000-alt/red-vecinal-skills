@@ -9,3 +9,4 @@
 - Al planear con `insurgent-campaign`, trata el presupuesto real (5,000 MXN al mes) y el tamaño real de la página como datos fijos.
 - Diseño: antes de animar, lee `brand.md` y `MOTION.md` si existen (`brand-intake`). Las imágenes fijas van a 1080×1350 y los Reels a 1080×1920, con la paleta de contexto.md. Difumina placas y rostros en las fotos de vecinos.
 - Los Reels no se programan: entrega el MP4 y Carlos lo sube.
+- Tendencias: usa `tendencias-a-reels`. Se replica el formato de una tendencia, nunca el video, la voz, el audio con derechos ni la cara de otra persona. El audio del trend lo agrega Carlos al subir el Reel.

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "google-news-trends": {
+      "command": "uvx",
+      "args": ["google-news-trends-mcp@0.2.10"]
+    }
+  }
+}

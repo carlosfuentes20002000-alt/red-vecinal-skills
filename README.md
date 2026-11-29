@@ -25,10 +25,15 @@ Estas son las skills de Claude Code para el contenido y la estrategia de Red Vec
 | `motionmaxxing` | Dirección de motion de nivel profesional, con runtime GSAP y revisión del render con scripts (`look.py`, `lint.mjs`). Requiere Node 22+, Chrome y ffmpeg. La voz con ElevenLabs es opcional (`ELEVENLABS_API_KEY`) | [Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) @ `8c8ec0f` (Apache-2.0). Se copió sin `docs/` (20 MB de demos) |
 | `canvas-design` | Pósters y piezas fijas (PNG o PDF) con filosofía de diseño y fuentes incluidas | [anthropics/skills](https://github.com/anthropics/skills) @ `e4bb5d9` (Apache-2.0) |
 | HyperFrames (plugin) | Reels y video desde HTML: contrato de render, CLI, subtítulos, overlays y registro de bloques. Se instala como plugin desde `.claude/settings.json` y se actualiza con cada versión de HeyGen | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0) |
+| `tendencias-a-reels` | Busca lo que está en tendencia en México, elige lo que encaja con Red Vecinal y lo convierte en guiones de Reel propios para aprobación | Propia |
+| `tt-trend-mapper`, `tt-hook-scripter`, `tt-caption-writer`, `tt-content-planner`, `tt-repurposer`, `tt-humanizer`, `tt-profile-optimizer`, `tt-audience-insights` | Skills de TikTok y Reels: encaje y ciclo de vida de una tendencia, ganchos de 3 segundos, textos, plan semanal y adaptación entre formatos | [sergebulaev/tiktok-skills](https://github.com/sergebulaev/tiktok-skills) @ `ba2f700` (MIT) |
+| Google News Trends (MCP) | Búsquedas en tendencia de Google por país (`geo="MX"`) y noticias por lugar. Gratis. Se configura en `.mcp.json` y requiere `uv` | [jmanek/google-news-trends-mcp](https://github.com/jmanek/google-news-trends-mcp) v0.2.10 (MIT) |
+| last30days (plugin) | Lo más comentado de los últimos 30 días en TikTok, YouTube y Reddit. Instagram y TikTok completos piden `SCRAPECREATORS_API_KEY` (10,000 consultas gratis, luego de pago) | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) (MIT) |
 
 Las referencias compartidas de `facebook-skills` están en `.claude/references/`: fórmulas de gancho, heurísticas del algoritmo, perfil de voz y banco de historias. Las licencias originales están en `licencias/`.
 
 ## Ajustes respecto al original
+- Las referencias de tiktok-skills van en `.claude/references/tiktok/` (son distintas a las de Facebook) y sus rutas se ajustaron. Tampoco se copió su `lib/` (Apify y Publora).
 - No se copió `lib/` de facebook-skills. Por eso no hay publicación por Publora ni lectura por Apify. Las skills entregan el borrador y la publicación se hace por Windsor, siempre con aprobación. Para analizar comentarios, pégalos.
 - `.claude/references/voice-profile.md` y `story-bank.md` están vacíos. Para llenarlos con la voz de Red Vecinal, pide: "fb-humanizer --mode profile" con 3 a 5 publicaciones reales de la página.
 

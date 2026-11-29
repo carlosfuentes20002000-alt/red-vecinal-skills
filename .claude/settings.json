@@ -1,10 +1,20 @@
 {
   "extraKnownMarketplaces": {
     "hyperframes": {
-      "source": { "source": "github", "repo": "heygen-com/hyperframes" }
+      "source": {
+        "source": "github",
+        "repo": "heygen-com/hyperframes"
+      }
+    },
+    "last30days-skill": {
+      "source": {
+        "source": "github",
+        "repo": "mvanhorn/last30days-skill"
+      }
     }
   },
   "enabledPlugins": {
-    "hyperframes@hyperframes": true
+    "hyperframes@hyperframes": true,
+    "last30days@last30days-skill": true
   }
 }
