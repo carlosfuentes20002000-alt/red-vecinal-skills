@@ -11,3 +11,4 @@
 - Los Reels no se programan: entrega el MP4 y Carlos lo sube.
 - Tendencias: usa `tendencias-a-reels`. Se replica el formato de una tendencia, nunca el video, la voz, el audio con derechos ni la cara de otra persona. El audio del trend lo agrega Carlos al subir el Reel.
 - Instagram: `ig-viral` lee Instagram solo con el navegador de Carlos y con él presente, o con lo que él pegue. Nunca pidas su contraseña. Las skills ig-* hablan de `~/.claude/instagram/`; guarda esos archivos en `/mnt/project-files/contenido/tendencias/`.
+- Ahorro de tokens: si la sesión se alarga o se siente lenta, corre `/context-health` y `/find-bloat`. No uses modos de respuesta corta con copys, captions ni guiones.
