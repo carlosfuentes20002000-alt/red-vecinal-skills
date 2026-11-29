@@ -1,3 +1,41 @@
 # red-vecinal-skills
 
-Skills de Claude Code para el contenido y la estrategia de Red Vecinal Ixtapaluca.
+Estas son las skills de Claude Code para el contenido y la estrategia de Red Vecinal Ixtapaluca. Viven en `.claude/skills/` y se cargan solas al abrir el repo en Claude Code.
+
+## Qué incluye
+
+| Skill | Para qué | Origen (licencia) |
+|---|---|---|
+| `insurgent-campaign` | Campañas con poco presupuesto: comunidad, movilización, referidos y coaliciones. Incluye reglas para impulsar publicaciones, prueba de incrementalidad y métricas sin vanidad | [bencium/bencium-marketplace](https://github.com/bencium/bencium-marketplace) @ `00261c1` (MIT) |
+| `fb-post-writer` | Escribir una publicación de Página con 10 fórmulas de gancho, según el objetivo | [sergebulaev/facebook-skills](https://github.com/sergebulaev/facebook-skills) @ `4e2b1fa` (MIT) |
+| `fb-content-planner` | Plan semanal de la Página | ídem |
+| `fb-engagement-drafter` | Responder comentarios y quejas | ídem |
+| `fb-hook-extractor` | Desarmar una publicación que funcionó para reusar su estructura | ídem |
+| `fb-humanizer` | Aprender la voz de la página y quitar los rasgos de IA. Incluye una auditoría antes de publicar | ídem |
+| `fb-page-optimizer` | Revisar la Página: perfil, botones y textos | ídem |
+| `fb-audience-insights` | Analizar a quienes comentan (pegando los comentarios) | ídem |
+| `fb-repurposer` | Adaptar una pieza a otros formatos | ídem |
+| `contagious` | Puntuar qué tan compartible es una pieza (STEPPS de Jonah Berger) | [wondelai/skills](https://github.com/wondelai/skills) @ `c376781` (MIT) |
+| `made-to-stick` | Puntuar qué tan memorable es un mensaje (SUCCESs de Chip y Dan Heath) | ídem |
+| `influence-psychology` | Principios de persuasión de Cialdini | ídem |
+| `brand-intake` | Convierte la paleta y el estilo de Red Vecinal en `brand.md` y `MOTION.md`, que las skills de motion leen antes de animar. Es el primer paso | [charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) @ `229022e` (MIT) |
+| `reel-export` | Pasa cualquier video a Reel 1080×1920 con texto en zona segura, H.264 y revisión con ffprobe | ídem |
+| `motion-effects`, `animated-chart`, `milestone-reveal`, `loop-cover`, `title-sequence-3d`, `vox-explainer`, `launch-video` | Animaciones en HTML: efectos, gráficas que se mueven, revelar un número real (por ejemplo, registros o seguidores), portadas en loop, intro 3D, explicador estilo documental y video de lanzamiento | ídem |
+| `motion-brief-writer`, `motion-prompt-writer`, `reference-to-motion` | Convertir una idea o un Reel de referencia en un brief preciso, sin inventar cifras | ídem |
+| `motionmaxxing` | Dirección de motion de nivel profesional, con runtime GSAP y revisión del render con scripts (`look.py`, `lint.mjs`). Requiere Node 22+, Chrome y ffmpeg. La voz con ElevenLabs es opcional (`ELEVENLABS_API_KEY`) | [Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) @ `8c8ec0f` (Apache-2.0). Se copió sin `docs/` (20 MB de demos) |
+| `canvas-design` | Pósters y piezas fijas (PNG o PDF) con filosofía de diseño y fuentes incluidas | [anthropics/skills](https://github.com/anthropics/skills) @ `e4bb5d9` (Apache-2.0) |
+| HyperFrames (plugin) | Reels y video desde HTML: contrato de render, CLI, subtítulos, overlays y registro de bloques. Se instala como plugin desde `.claude/settings.json` y se actualiza con cada versión de HeyGen | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0) |
+
+Las referencias compartidas de `facebook-skills` están en `.claude/references/`: fórmulas de gancho, heurísticas del algoritmo, perfil de voz y banco de historias. Las licencias originales están en `licencias/`.
+
+## Ajustes respecto al original
+- No se copió `lib/` de facebook-skills. Por eso no hay publicación por Publora ni lectura por Apify. Las skills entregan el borrador y la publicación se hace por Windsor, siempre con aprobación. Para analizar comentarios, pégalos.
+- `.claude/references/voice-profile.md` y `story-bank.md` están vacíos. Para llenarlos con la voz de Red Vecinal, pide: "fb-humanizer --mode profile" con 3 a 5 publicaciones reales de la página.
+
+## Diseño: orden sugerido
+1. Corre `brand-intake` una vez con la paleta de marca (TEAL `#0F7C86`, TEAL_D `#0B4F57`, INK `#0B2A30`, AMBER `#F4B740`, OFF `#F2F6F5`) y 3 a 5 imágenes vigentes.
+2. Para una imagen fija, usa `canvas-design` o el flujo HTML → PNG de siempre, a 1080×1350.
+3. Para un Reel, escribe el brief con `motion-brief-writer`, constrúyelo con HyperFrames o `motionmaxxing` y termínalo con `reel-export`.
+
+## Cómo actualizar
+Vuelve a copiar la carpeta de la skill desde el repo de origen y cambia el commit en esta tabla.
