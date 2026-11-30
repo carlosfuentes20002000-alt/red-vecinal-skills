@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel Mide tu bache</title>
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="../lib/rv.css">
+<style>
+  .chancla{position:absolute;left:0;top:0;width:120px;height:46px;margin:-23px 0 0 -60px}
+  .cnt{position:absolute;font-weight:900;font-size:44px;color:#061A1F;background:#F4B740;border-radius:999px;padding:6px 20px;
+    box-shadow:0 6px 0 rgba(6,26,31,.4);white-space:pre}
+  .ring{position:absolute;width:200px;height:56px;margin:-28px 0 0 -100px;border:6px solid #CFE6E4;border-radius:50%;opacity:0}
+  .tape{position:absolute;background:repeating-linear-gradient(90deg,#F4B740 0 22px,#0B2A30 22px 25px);border:3px solid #B9851C}
+  #largo{left:322px;top:1462px;width:482px;height:18px;transform-origin:0 50%}
+  #ancho{left:552px;top:1392px;width:18px;height:150px;transform-origin:50% 0;
+    background:repeating-linear-gradient(180deg,#F4B740 0 18px,#0B2A30 18px 21px)}
+  .tlab{position:absolute;font-weight:900;font-size:34px;color:#061A1F;background:#F2F6F5;border-radius:12px;padding:4px 14px;
+    letter-spacing:.06em;box-shadow:0 5px 0 rgba(6,26,31,.35)}
+  #flash{position:absolute;inset:0;background:#FFFFFF;opacity:0}
+  #stars{display:none}
+  #tcone{position:absolute;left:846px;top:1432px;width:86px;height:110px}
+  #tcone svg{width:100%;height:100%;overflow:visible}
+  .segu2{position:absolute;left:60px;background:#061A1F;border:5px solid #F4B740;color:#F2F6F5;border-radius:22px;padding:10px 22px 12px;font-weight:900;font-size:34px;letter-spacing:-.01em;white-space:pre;box-shadow:0 8px 0 rgba(6,26,31,.35)}
+  .segu2.big{font-size:38px;line-height:1.18;padding:14px 26px 16px;border-width:6px}
+  .segu2 b{color:#F4B740}
+  .stepp{position:absolute;left:60px;width:960px;height:78px;display:flex;align-items:center;gap:18px;background:#F2F6F5;color:#061A1F;
+    border-radius:22px;padding:0 20px 0 14px;font-weight:900;font-size:40px;letter-spacing:-.015em;box-shadow:0 8px 0 rgba(6,26,31,.35);white-space:pre}
+  .stepp .n{width:56px;height:56px;border-radius:50%;background:#F4B740;display:flex;align-items:center;justify-content:center;font-size:34px;flex:none}
+  .stepp .ic{font-family:"Noto Color Emoji";font-weight:400;font-size:40px}
+  .stepp .ok{position:absolute;right:18px;top:11px;width:56px;height:56px;border-radius:50%;background:#0F7C86;color:#F2F6F5;
+    display:flex;align-items:center;justify-content:center;font-size:38px}
+  #phone{position:absolute;left:330px;top:760px;width:420px;height:700px;border-radius:56px;background:#061A1F;padding:22px;
+    box-shadow:0 18px 0 rgba(6,26,31,.4);transform-origin:50% 100%}
+  #phone .scr{position:absolute;left:22px;top:22px;right:22px;bottom:22px;border-radius:38px;background:#F2F6F5;overflow:hidden;color:#0B2A30}
+  #phone .hd{background:#0F7C86;color:#F2F6F5;font-weight:900;font-size:26px;padding:34px 24px 18px;line-height:1.1}
+  #phone .hd small{display:block;font-size:18px;color:#F4B740;letter-spacing:.06em}
+  #phone .fl{margin:16px 22px 0;font-weight:800;font-size:19px;color:#0F7C86;letter-spacing:.04em}
+  #phone .in{margin:6px 22px 0;height:44px;border-radius:12px;background:#DDE7E6}
+  #phone .ph{display:flex;gap:12px;margin:14px 22px 0}
+  #phone .ph div{flex:1;height:110px;border-radius:14px;background:#1C3035;position:relative;overflow:hidden}
+  #phone .ph div::after{content:"";position:absolute;left:18%;top:38%;width:64%;height:30%;border-radius:50%;background:#061A1F;box-shadow:0 0 0 7px #2E474D}
+  #phone .ph div.t::before{content:"";position:absolute;left:12%;top:50%;width:76%;height:7px;background:#F4B740;z-index:2}
+  #pbtn{position:absolute;left:22px;right:22px;bottom:26px;height:76px;border-radius:20px;background:#F4B740;color:#061A1F;font-weight:900;font-size:32px;
+    display:flex;align-items:center;justify-content:center;transform-origin:50% 50%}
+  #pbtn span{position:absolute}
+  #scrim{position:absolute;left:30px;top:294px;width:1020px;height:1010px;border-radius:40px;background:rgba(6,26,31,.9);box-shadow:0 14px 0 rgba(6,26,31,.3);opacity:0}
+  .card{height:150px;width:276px}
+  .card .am{font-size:58px}
+  #main.day #glow{display:none}
+  #main.day polygon[fill="url(#cone)"],#main.day circle[opacity=".28"]{display:none}
+  #main.day{background:linear-gradient(180deg,#1E8C95 0%,#3AA0A8 30%,#79C1BD 54%,#C6E6DE 66%,#1C3035 66.1%)}
+  #main.day #far rect[fill="#F4B740"]{fill:#8FC2BF}
+  #main.day #far rect[fill="#0B2A30"]{fill:#2C6268}
+  #main.day rect[fill="#FFE3A3"]{fill:#9FB4B3}
+  .sun{position:absolute;left:808px;top:62px;width:220px;height:220px}
+  .sun svg{width:100%;height:100%;overflow:visible}
+</style>
+</head>
+<body>
+<div id="main" class="day">
+  <div class="sun"><svg viewBox="-110 -110 220 220"><circle r="84" fill="#F4B740" opacity=".18"/><g stroke="#F4B740" stroke-width="12" stroke-linecap="round"><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(0)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(30)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(60)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(90)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(120)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(150)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(180)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(210)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(240)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(270)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(300)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(330)"/></g><circle r="50" fill="#F4B740"/><circle r="50" fill="none" stroke="#FFE3A3" stroke-width="6" opacity=".7"/></svg></div>
+  <svg id="stars" viewBox="0 0 1080 1920"></svg>
+  <div id="glow"></div>
+  <div id="cam"><div id="cam2">
+    <div id="far"></div>
+    <div id="sidewalk"></div><div id="curb"></div><div id="street"></div>
+    <div id="track"></div>
+    <div id="largo" class="tape"></div><div id="ancho" class="tape"></div>
+    <div id="lbl-l" class="tlab" style="left:610px;top:1494px">LARGO</div>
+    <div id="lbl-a" class="tlab" style="left:584px;top:1360px">ANCHO</div>
+    <div id="tcone"></div>
+    <div id="rings"></div>
+    <div id="chancla" class="chancla"></div>
+    <div id="duckw" class="abs" style="left:505px;top:1404px;width:110px;height:92px"><div id="duck" class="fill duck"></div><div id="dchan" class="abs" style="left:2px;top:-26px;width:100px;height:40px"></div></div>
+    <div id="c1" class="cnt" style="left:390px;top:1320px">1</div>
+    <div id="c2" class="cnt" style="left:490px;top:1320px">2</div>
+    <div id="c3" class="cnt" style="left:560px;top:1320px">3…</div>
+    <div id="vo-wrap"></div><div id="va-wrap"></div>
+  </div></div>
+
+  <div id="scrim"></div>
+  <div id="flash"></div>
+  <!-- HUD -->
+  <div id="hook" class="hook" style="top:380px">¿Mides tu bache
+<b>así?</b> <span class="e">👇</span></div>
+  <div id="bchip" class="chip" style="left:60px;top:590px"><span class="e">🚧</span> Bachetón: premios de $2,000, $1,000 y $500</div>
+  <div id="bmi" class="bub" style="left:440px;top:672px">¡Mi chancla!<svg class="tail" style="left:20px"><polygon points="0,0 56,0 6,44"/></svg></div>
+  <div id="basi" class="bub amber" style="left:330px;top:664px">¡Así no cuenta,
+vecino!<svg class="tail" style="left:400px"><polygon points="0,0 56,0 50,44"/></svg></div>
+  <div id="bag" class="bub" style="left:300px;top:664px">¡Yo te echo aguas! <span class="e">👀</span><svg class="tail" style="left:20px"><polygon points="0,0 56,0 6,44"/></svg></div>
+  <div id="k" class="kick" style="top:384px"><span class="e">🚧</span> BACHETÓN IXTAPALUCA 2026</div>
+  <div id="s1" class="stepp" style="top:470px"><span class="n">1</span><span class="ic">📸</span>Foto completa del bache<span id="ok1" class="ok">✓</span></div>
+  <div id="s2" class="stepp" style="top:562px"><span class="n">2</span><span class="ic">📏</span>Foto con cinta: largo × ancho<span id="ok2" class="ok">✓</span></div>
+  <div id="s3" class="stepp" style="top:654px"><span class="n">3</span><span class="ic">📲</span>Regístralo en la liga<span id="ok3" class="ok">✓</span></div>
+  <div id="phone"><div class="scr"><div class="hd"><small>BACHETÓN IXTAPALUCA 2026</small>Registra tu bache</div>
+    <div class="fl">COLONIA</div><div class="in"></div><div class="fl">CALLE</div><div class="in"></div>
+    <div class="fl">FOTOS</div><div class="ph"><div></div><div class="t"></div></div>
+    <div id="pbtn"><span id="pb1">Registrar</span><span id="pb2">¡Listo! ✓</span></div></div></div>
+  <div id="gan" class="line" style="top:756px">Ganan los 3 baches más grandes:</div>
+  <div id="cc1" class="card c1" style="left:60px;top:818px"><div class="pl">1.er lugar</div><div class="am">$2,000</div></div>
+  <div id="cc2" class="card c2" style="left:352px;top:818px"><div class="pl">2.º lugar</div><div class="am">$1,000</div></div>
+  <div id="cc3" class="card c3" style="left:644px;top:818px"><div class="pl">3.er lugar</div><div class="am">$500</div></div>
+  <div id="cierre" class="line" style="top:996px"><span class="e">⏳</span> Cierra: sábado 12 de dic., 11:59 p. m.</div>
+  <div id="cta" class="cta" style="top:1062px"><span class="lbl">Liga en comentarios</span>bacheton-ixtapaluca.netlify.app</div>
+  <div id="segu" class="segu2 big" style="top:1168px"><span class="e">⚠️</span> Mide <b>de día</b> y <b>lejos de los coches</b>,
+con alguien que te eche aguas <span class="e">👀</span></div>
+  <div id="brand" class="brand" style="left:72px;top:316px"><i>RV</i>RED VECINAL IXTAPALUCA</div>
+</div>
+
+<script src="../lib/personaje.js"></script>
+<script src="../lib/rv-draw.js"></script>
+<script>
+const N = 735;
+function coneSVG() {
+  return '<svg viewBox="0 0 86 110" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="96" width="78" height="12" rx="4" fill="#0B2A30"/>' +
+    '<path d="M33 6 L53 6 L76 98 L10 98 Z" fill="#F28C28" stroke="#0B2A30" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M27 32 L59 32 L64 52 L22 52 Z M18 68 L68 68 L72 84 L14 84 Z" fill="#F2F6F5"/></svg>';
+}
+function chanclaSVG() {
+  return '<svg viewBox="0 0 120 46" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;overflow:visible">' +
+    '<path d="M6 24 C6 8 40 4 70 8 C100 10 116 16 116 25 C116 36 96 42 66 40 C36 42 6 40 6 24 Z" fill="#E07A5F" stroke="#0B2A30" stroke-width="4"/>' +
+    '<path d="M60 22 L30 8 M60 22 L34 38" stroke="#0F7C86" stroke-width="7" stroke-linecap="round" fill="none"/>' +
+    '<circle cx="60" cy="22" r="5" fill="#0B2A30"/></svg>';
+}
+(function build() {
+  const r = rng(3); let st = '';
+  for (let i = 0; i < 46; i++) st += '<circle cx="' + (r() * 1080).toFixed(0) + '" cy="' + (r() * 760).toFixed(0) + '" r="' + (1.5 + r() * 2.5).toFixed(1) + '" fill="#F2F6F5" opacity="' + (.25 + r() * .5).toFixed(2) + '"/>';
+  document.getElementById('stars').innerHTML = st;
+  document.getElementById('far').innerHTML = citySVG();
+  const T = document.getElementById('track');
+  const add = (cls, x, y, w, h, html, id) => { const d = document.createElement('div'); d.className = 'abs ' + cls; if (id) d.id = id;
+    d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px'; d.innerHTML = html || ''; T.appendChild(d); return d; };
+  for (let x = -1500; x < 3000; x += 320) add('dash2', x, 1760, 150, 14);
+  [-60, 1220].forEach(x => add('lamp', x, 604, 260, 600, lampSVG()));
+  (function texture() { const r2 = rng(21); let x = -1200;
+    while (x < 2600) { const w = 110 + r2() * 170, h = 26 + r2() * 34, y = 1560 + r2() * 300;
+      if (x < 250 || x > 860) { const d = add('patch', Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+        d.style.background = r2() < .5 ? '#16282C' : '#22383D'; d.style.borderRadius = '8px'; }
+      x += 160 + r2() * 260; } })();
+  add('hole', 300, 1390, 520, 160, holeSVG(true), 'hole');
+  document.getElementById('chancla').innerHTML = chanclaSVG();
+  document.getElementById('tcone').innerHTML = coneSVG();
+  document.getElementById('duck').innerHTML = duckSVG();
+  document.getElementById('dchan').innerHTML = chanclaSVG();
+  const R = document.getElementById('rings');
+  for (let i = 0; i < 3; i++) { const d = document.createElement('div'); d.className = 'ring'; d.id = 'rg' + i; d.style.left = '600px'; d.style.top = '1470px'; R.appendChild(d); }
+})();
+</script>
+<script src="../runtime/vendor/gsap.min.js"></script>
+<script src="../runtime/motion.js"></script>
+<script src="../lib/rv-anim.js"></script>
+<script>
+const M = Motion.film({ fps: 30, duration: N / 30, width: 1080, height: 1920, clock: 'smooth' });
+document.getElementById('vo-wrap').outerHTML = walkerHTML('vo');
+document.getElementById('va-wrap').outerHTML = walkerHTML('va');
+mountCharacter('vo', 'vecino'); mountCharacter('va', 'vecina');
+// teléfono en la mano izquierda de la vecina
+document.getElementById('va-armL').insertAdjacentHTML('beforeend',
+  '<g id="va-phone"><rect x="66" y="444" width="46" height="80" rx="9" fill="#061A1F"/><rect x="71" y="452" width="36" height="60" rx="5" fill="#0F7C86"/><circle cx="89" cy="518" r="3" fill="#9FB4B3"/></g>');
+const vo = rig('vo', { x: 20, pup: 5 });
+const va = rig('va', { x: 1300, pup: -5 });
+
+// ---------- ESCENA 1 (0-75): mide con la chancla, la chancla se hunde ----------
+// la chancla: 3 vueltas de punta a talón sobre el bache, la tercera cae al agua
+gsap.set('#chancla', { x: 360, y: 1452 });
+M.show('#chancla', 4, 62);
+M.enter('#chancla', { at: 4, frames: 6, ease: 'snapSettle', from: { scale: .3 } });
+M.kf('#chancla', 'x', [[0, 360], [10, 360], [20, 460, 'softInOut'], [24, 460], [34, 560, 'softInOut'], [38, 560], [48, 640, 'softInOut']]);
+M.kf('#chancla', 'y', [[0, 1452], [10, 1452], [15, 1392, 'softLand'], [20, 1452, 'gentleIn'], [24, 1452], [29, 1392, 'softLand'], [34, 1462, 'gentleIn'],
+  [38, 1462], [43, 1400, 'softLand'], [48, 1478, 'gentleIn'], [62, 1500, 'softLand']]);
+M.kf('#chancla', 'rotation', [[0, 0], [10, 0], [20, 180, 'softInOut'], [24, 180], [34, 360, 'softInOut'], [38, 360], [48, 520, 'softInOut'], [62, 540]]);
+M.kf('#chancla', 'scaleY', [[0, 1], [48, 1], [62, .1, 'gentleIn']]);
+[['#c1', 20], ['#c2', 34], ['#c3', 48]].forEach(([id, f]) => { M.enter(id, { at: f, frames: 7, ease: 'snapSettle', from: { scale: .3, y: 20 } });
+  M.exit(id, { at: 70, frames: 6, ease: 'accelExit', to: { y: -30 }, hide: true }); });
+for (let i = 0; i < 3; i++) { const f0 = 50 + i * 5;
+  M.kf('#rg' + i, 'scale', [[0, .2], [f0, .2], [f0 + 22, 1.6, 'softLand']]);
+  M.kf('#rg' + i, 'opacity', [[0, 0], [f0, 0], [f0, .9], [f0 + 22, 0, 'softInOut']]); }
+// el vecino se inclina, señala con la cinta en la mano (que no usa) y se espanta
+to(vo('lean'), 'rotation', 8, 8, 'softLand');
+limbs(vo, 10, { armR: -48 }, 'softLand'); limbs(vo, 22, { armR: -38 }, 'softInOut'); limbs(vo, 36, { armR: -48 }, 'softInOut');
+look(vo, 12, 7, 6); look(vo, 26, 7, 6);
+to(vo('lean'), 'rotation', 50, -6, 'whip'); limbs(vo, 52, { armL: 70, armR: -80 }, 'whip');
+to(vo('brows'), 'y', 52, -14, 'whip'); step(vo('eyes'), 'scaleY', 52, 1.2);
+talk(vo, 54, 84);
+// ---------- ESCENA 2 (60-140): llega la vecina: "¡Así no cuenta!" ----------
+M.show('#va-walker', 58);
+to(va('walker'), 'x', 60, 1300); to(va('walker'), 'x', 94, 810, 'cruise'); to(va('walker'), 'x', 102, 780, 'softLand');
+runCycle(va, 60, 96, { period: 16, leg: 15, arm: 14, armR: 8, bob: 9, pony: true });
+limbs(va, 104, { legL: 0, legR: 0, armL: 0, armR: 0 }, 'softLand');
+to(va('pony'), 'rotation', 108, -6, 'softLand'); to(va('pony'), 'rotation', 116, 0, 'softLand');
+talk(va, 108, 140);
+limbs(va, 112, { armR: -30 }, 'whip'); limbs(va, 118, { armR: -12 }, 'softInOut'); limbs(va, 124, { armR: -30 }, 'softInOut'); limbs(va, 132, { armR: 0 }, 'softLand');
+to(vo('lean'), 'rotation', 90, 0, 'softLand'); limbs(vo, 92, { armL: 0, armR: 0 }, 'softLand');
+step(vo('eyes'), 'scaleY', 92, 1); to(vo('brows'), 'y', 96, 0, 'softLand');
+look(vo, 100, 7, 0); look(va, 104, -7, 0);
+to(vo('head'), 'rotation', 116, 6, 'softLand'); to(vo('head'), 'rotation', 150, 0, 'softLand');
+blink(vo, 130); breathe(vo, 100, 725); breathe(va, 106, 600);
+
+// ---------- ESCENA 3 (140-470): los 3 pasos ----------
+// paso 1: foto completa
+limbs(va, 156, { armL: 64 }, 'whip'); look(va, 160, -7, 4);
+M.kf('#flash', 'opacity', [[0, 0], [196, 0], [197, .85], [204, 0, 'softLand'], [326, 0], [327, .85], [334, 0, 'softLand']]);
+limbs(va, 214, { armL: 0 }, 'softLand');
+// paso 2: la cinta, largo y ancho
+limbs(va, 232, { armR: -40 }, 'softLand');
+M.kf('#largo', 'scaleX', [[0, 0], [240, 0], [262, 1, 'whip']]);
+M.kf('#ancho', 'scaleY', [[0, 0], [276, 0], [292, 1, 'whip']]);
+M.enter('#lbl-l', { at: 262, frames: 8, ease: 'snapSettle', from: { scale: .3 } });
+M.enter('#lbl-a', { at: 292, frames: 8, ease: 'snapSettle', from: { scale: .3 } });
+limbs(va, 300, { armR: 0, armL: 64 }, 'softLand');
+limbs(va, 344, { armL: 0 }, 'softLand');
+look(vo, 250, 6, 6); look(vo, 262, -8, 0); look(vo, 284, 8, 0); look(vo, 306, -8, 0); look(vo, 326, 6, 6);
+to(vo('head'), 'rotation', 262, -8, 'softLand'); to(vo('head'), 'rotation', 284, 8, 'softInOut'); to(vo('head'), 'rotation', 306, -8, 'softInOut'); to(vo('head'), 'rotation', 330, 0, 'softLand');
+talk(vo, 246, 262); bubble('#bag', 244, 322, 26);
+blink(va, 182); blink(vo, 212); blink(va, 272); blink(vo, 296); blink(va, 360); blink(vo, 372); blink(va, 424);
+// paso 3: se registra en el teléfono
+M.enter('#phone', { at: 384, frames: 12, ease: 'snapSettle', from: { y: 300, scale: .7 } });
+M.show('#pb1', 0, 438); M.show('#pb2', 438);
+M.kf('#pbtn', 'scale', [[0, 1], [432, 1], [436, .9, 'softLand'], [442, 1.06, 'whip'], [448, 1, 'softLand']]);
+M.kf('#pbtn', 'backgroundColor', [[0, '#F4B740'], [438, '#F4B740'], [438, '#7FD1AE']]);
+M.exit('#phone', { at: 470, frames: 9, ease: 'accelExit', to: { y: 200, scale: .8 }, hide: true });
+look(vo, 390, 4, -4); look(va, 390, -4, -4);
+// el vecino también lo intenta: saca su cinta
+to(vo('strip'), 'scaleX', 400, 0); to(vo('strip'), 'scaleX', 414, 1, 'whip');
+// lista de pasos (se queda hasta el final)
+M.enter('#s1', { at: 150, frames: 11, ease: 'snapSettle', from: { x: -120, scale: .9 } });
+M.enter('#s2', { at: 236, frames: 11, ease: 'snapSettle', from: { x: -120, scale: .9 } });
+M.enter('#s3', { at: 380, frames: 11, ease: 'snapSettle', from: { x: -120, scale: .9 } });
+[['#ok1', 204], ['#ok2', 334], ['#ok3', 448]].forEach(([id, f]) => M.enter(id, { at: f, frames: 9, ease: 'snapSettle', from: { scale: .2, rotation: -30 } }));
+
+// ---------- ESCENA 4 (470-690): cierre y el patito devuelve la chancla ----------
+M.camera('#cam', [[0, { scale: 1.22, x: 130, y: -140 }], [72, { scale: 1.22, x: 130, y: -140 }], [104, { scale: .86, x: 0, y: -180 }, 'softInOut'],
+  [470, { scale: .94, x: -20, y: -210 }], [500, { scale: .72, x: 0, y: 262 }, 'softInOut']], { origin: '540px 1440px' });
+M.kf('#scrim', 'opacity', [[0, 0], [470, 0], [492, 1, 'softInOut']]);
+M.enter('#k', { at: 474, frames: 10, ease: 'snapSettle', from: { y: -30, scale: .8 } });
+M.enter('#gan', { at: 482, frames: 10, ease: 'softLand', from: { y: 30 } });
+M.enter('#cc1', { at: 490, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+M.enter('#cc2', { at: 496, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+M.enter('#cc3', { at: 502, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+M.enter('#cierre', { at: 512, frames: 10, ease: 'softLand', from: { y: 30 } });
+M.enter('#cta', { at: 522, frames: 12, ease: 'snapSettle', from: { y: 40, scale: .8 } });
+M.enter('#segu', { at: 536, frames: 10, ease: 'softLand', from: { y: 20 } });
+M.enter('#brand', { at: 548, frames: 10, ease: 'snapSettle', from: { scale: .7 } });
+M.kf('#cta', 'rotation', [[0, 0], [640, 0], [644, -2, 'softInOut'], [648, 2, 'softInOut'], [652, 0, 'softLand']]);
+// patito con la chancla
+M.show('#duckw', 600);
+M.kf('#duckw', 'y', [[0, 70], [600, 70], [614, -6, 'whip'], [622, 0, 'softLand']]);
+(function () { const ky = [[0, 0]], kr = [[0, 0]]; for (let f = 626, k = 1; f <= N; f += 12, k = -k) { ky.push([f, 4 * k, 'softInOut']); kr.push([f, 6 * k, 'softInOut']); }
+  M.kf('#duck', 'y', ky); M.kf('#duck', 'rotation', kr); })();
+look(vo, 612, 6, 5); step(vo('mouth'), 'opacity', 614, 0); step(vo('mouthO'), 'opacity', 614, 1);
+to(vo('brows'), 'y', 614, -12, 'whip');
+wave(va, 600, 720);
+
+
+// ---------- textos ----------
+gsap.set('#hook', { transformOrigin: '0% 50%' }); M.kf('#hook', 'scale', [[0, 1.05], [8, 1, 'softLand']]);
+M.enter('#bchip', { at: 6, frames: 9, ease: 'snapSettle', from: { x: -60, scale: .8 } }); M.exit('#bchip', { at: 140, frames: 8, ease: 'accelExit', to: { y: -40 }, hide: true });
+M.exit('#hook', { at: 140, frames: 9, ease: 'accelExit', to: { y: -60 }, hide: true });
+bubble('#bmi', 54, 96, 26);
+bubble('#basi', 106, 150, 450);
+
+flush();
+window.__ready = Motion.loaded().then(() => { if (/selftest/.test(location.search)) Motion.selfTest(M, { samples: 24 }); });
+</script>
+</body>
+</html>

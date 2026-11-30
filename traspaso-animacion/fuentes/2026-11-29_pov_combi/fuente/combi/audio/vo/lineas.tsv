@@ -1,0 +1,11 @@
+# nombre	voz Kokoro	velocidad	texto (se genera con tts/lines.py, acento es-419)
+combi1	em_santa	1.1	¡Agárrense!
+combi2	ef_dora	1.15	¡Ay, mi tamal!
+combi3	em_alex	1.1	¿Es combi o brincolín?
+combi4	ef_dora	1.1	¡Mira ese bache! ¡Ese gana el Bachetón!
+combi5	em_alex	1.0	¿El Bachetón?
+combi6	ef_dora	1.1	Es el concurso de los baches más grandes de Istapaluca.
+combi7	em_alex	1.1	¡Lo mido de día y con alguien que me eche aguas!
+combi7b	ef_dora	1.05	Premios de dos mil, mil y quinientos pesos.
+combi8	ef_dora	1.0	¿Qué bache te hace brincar a diario?
+combi8a	ef_dora	1.0	¿Ya tienes tu bache? ¡Regístralo!

@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel Tiburones y baches</title>
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="../lib/rv.css">
+<style>
+  #main{background:#061A1F}
+  .scene{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:540px 1200px}
+  .scene svg{display:block;overflow:visible}
+  /* escena B: calle de día */
+  #scB{background:linear-gradient(180deg,#1E8C95 0%,#3AA0A8 30%,#79C1BD 54%,#C6E6DE 66%,#1C3035 66.1%)}
+  #scB #far rect[fill="#F4B740"]{fill:#8FC2BF}
+  #scB #far rect[fill="#0B2A30"]{fill:#2C6268}
+  #scB #far path{fill:#2C6268}
+  /* escena 1: mar y tierra sin árboles */
+  #sc1{background:linear-gradient(180deg,#3AA0A8 0%,#9FD3CB 46%,#C6E6DE 56%)}
+  #sea1{position:absolute;left:0;top:1170px;width:1080px;height:760px;background:linear-gradient(180deg,#0F7C86 0%,#0B4F57 40%,#061A1F 100%)}
+  #land1{position:absolute;left:-20px;top:1080px;width:1120px;height:110px;background:#8C6A45;border-radius:0 0 40px 40px}
+  .ray{position:absolute;top:1170px;width:120px;height:760px;background:linear-gradient(180deg,rgba(242,246,245,.22),rgba(242,246,245,0));transform-origin:50% 0}
+  .bubl{position:absolute;width:26px;height:26px;border-radius:50%;border:4px solid rgba(242,246,245,.6)}
+  /* escena 2: dinosaurios */
+  #sc2{background:linear-gradient(180deg,#F7D48A 0%,#F4B740 52%,#E8A33A 60%)}
+  #ground2{position:absolute;left:-20px;top:1150px;width:1120px;height:800px;background:#B07A45}
+  #lake2{position:absolute;left:-80px;top:1500px;width:1240px;height:520px;border-radius:50% 50% 0 0;background:#0F7C86}
+  /* escena 3: humanos */
+  #sc3{background:linear-gradient(180deg,#F2F6F5 0%,#CFE6E4 60%)}
+  #ground3{position:absolute;left:-20px;top:1180px;width:1120px;height:800px;background:#9FB4B3}
+  #lake3{position:absolute;left:-80px;top:1560px;width:1240px;height:460px;border-radius:50% 50% 0 0;background:#0F7C86}
+  /* escena 4: Ixtapaluca */
+  #sc4{background:linear-gradient(180deg,#0F7C86 0%,#3AA0A8 50%,#86C3B8 64%)}
+  #far4{position:absolute;left:-300px;top:820px;width:5000px;height:420px}
+  #street4{position:absolute;left:0;top:1240px;width:1080px;height:700px;background:#1C3035}
+  #walk4{position:absolute;left:0;top:1170px;width:1080px;height:72px;background:#5F7E7E}
+  #sign4{position:absolute;left:600px;top:860px;width:400px;height:360px}
+  #puddle4{position:absolute;left:180px;top:1470px;width:560px;height:170px}
+  /* escena 5: suspenso */
+  #sc5{background:radial-gradient(700px 520px at 540px 1300px,#0B2A30 0%,#061A1F 60%,#02090B 100%)}
+  #spot5{position:absolute;left:190px;top:1050px;width:700px;height:500px;border-radius:50%;background:radial-gradient(closest-side,rgba(244,183,64,.30),rgba(244,183,64,0))}
+  #crack5{position:absolute;left:240px;top:1240px;width:600px;height:200px}
+  .dust{position:absolute;width:8px;height:8px;border-radius:50%;background:#F4B740;opacity:.45}
+  /* premios */
+  #sc7{background:radial-gradient(900px 700px at 540px 1250px,#0B4F57 0%,#0B2A30 55%,#061A1F 100%)}
+  #hole7{position:absolute;left:190px;top:1030px;width:700px;height:320px;transform-origin:50% 50%}
+  .coin{position:absolute;width:70px;height:70px;border-radius:50%;background:#F4B740;border:6px solid #B9851C;color:#061A1F;font-weight:900;font-size:40px;
+    display:flex;align-items:center;justify-content:center}
+  #cards7 .card{height:150px;width:276px}
+  #cards7 .card .am{font-size:58px}
+  /* textos */
+  #sub{position:absolute;left:50px;top:246px;width:980px}
+  .page{position:absolute;left:0;top:0;width:980px;background:rgba(6,26,31,.82);border-radius:30px;padding:22px 32px 26px;
+    font-weight:900;font-size:66px;line-height:1.08;letter-spacing:-.02em;color:#F2F6F5;text-align:center;box-shadow:0 10px 0 rgba(6,26,31,.3)}
+  .page.big{font-size:80px}
+  .w{display:inline-block;margin:0 .14em;transform-origin:50% 80%}
+  #ctr{position:absolute;left:50px;top:600px;width:760px;height:132px;border-radius:30px;background:#061A1F;border:6px solid #F4B740;
+    box-shadow:0 10px 0 rgba(6,26,31,.35);transform-origin:0 50%;overflow:hidden}
+  .cs{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;gap:22px;padding:0 26px}
+  .cs .n{font-weight:900;font-size:82px;letter-spacing:-.03em;color:#F4B740;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cs .u{display:flex;flex-direction:column;gap:2px;font-weight:900;color:#F2F6F5;white-space:nowrap}
+  .cs .u .a{font-size:30px;letter-spacing:.05em;color:#9FB4B3}
+  .cs .u .b{font-size:36px;letter-spacing:-.01em}
+  #glitch{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(244,183,64,.0) 0 6px,rgba(244,183,64,.25) 6px 9px);opacity:0}
+  #flash{position:absolute;inset:0;background:#FFFFFF;opacity:0}
+  #scrim{position:absolute;left:30px;top:294px;width:1020px;height:1010px;border-radius:40px;background:rgba(6,26,31,.9);box-shadow:0 14px 0 rgba(6,26,31,.3);opacity:0}
+  #panel .card{height:150px;width:276px}
+  #panel .card .am{font-size:58px}
+  .tape{position:absolute;background:repeating-linear-gradient(90deg,#F4B740 0 22px,#0B2A30 22px 25px);border:3px solid #B9851C}
+  .tlab{position:absolute;font-weight:900;font-size:34px;color:#061A1F;background:#F2F6F5;border-radius:12px;padding:4px 14px;letter-spacing:.06em;box-shadow:0 5px 0 rgba(6,26,31,.35)}
+  .segu2{position:absolute;left:60px;background:#061A1F;border:6px solid #F4B740;color:#F2F6F5;border-radius:22px;padding:14px 26px 16px;font-weight:900;font-size:38px;line-height:1.18;letter-spacing:-.01em;white-space:pre;box-shadow:0 8px 0 rgba(6,26,31,.35)}
+  .segu2 b{color:#F4B740}
+  .sun{position:absolute;left:808px;top:62px;width:220px;height:220px}
+  .fin{position:absolute;width:170px;height:150px}
+</style>
+</head>
+<body>
+<div id="main">
+  <!-- ESCENA B (calle de día, del giro al final) -->
+  <div id="scB" class="scene">
+    <div class="sun"><svg viewBox="-110 -110 220 220" style="width:100%;height:100%"><circle r="84" fill="#F4B740" opacity=".18"/><g id="rays" stroke="#F4B740" stroke-width="12" stroke-linecap="round"></g><circle r="50" fill="#F4B740"/></svg></div>
+    <div id="cam"><div id="cam2">
+      <div id="far"></div>
+      <div id="sidewalk"></div><div id="curb"></div><div id="street"></div>
+      <div id="track"></div>
+      <div id="gB" class="abs" style="left:150px;top:1300px;width:820px;height:380px"></div>
+      <div id="bones" class="abs" style="left:300px;top:1400px;width:520px;height:220px"></div>
+      <div id="finB" class="fin"></div>
+      <div id="webs" class="abs" style="left:150px;top:1300px;width:820px;height:380px"></div>
+      <div id="duckw" class="abs" style="left:700px;top:1450px;width:110px;height:92px"><div id="duck" class="fill duck"></div></div>
+      <div id="largo" class="tape" style="left:200px;top:1480px;width:720px;height:18px;transform-origin:0 50%"></div>
+      <div id="ancho" class="tape" style="left:560px;top:1320px;width:18px;height:340px;transform-origin:50% 0;background:repeating-linear-gradient(180deg,#F4B740 0 18px,#0B2A30 18px 21px)"></div>
+      <div id="lbl-l" class="tlab" style="left:730px;top:1508px">LARGO</div>
+      <div id="lbl-a" class="tlab" style="left:590px;top:1330px">ANCHO</div>
+      <div id="tcone" class="abs" style="left:930px;top:1410px;width:86px;height:110px"></div>
+      <div id="vo-wrap"></div><div id="va-wrap"></div>
+    </div></div>
+  </div>
+
+  <!-- ESCENA 1: tiburón, sin árboles -->
+  <div id="sc1" class="scene">
+    <div id="land1"></div><div id="moss1"></div>
+    <div id="tree1" class="abs" style="left:640px;top:690px;width:300px;height:420px;transform-origin:50% 100%"></div>
+    <div id="sea1"></div>
+    <div class="ray" style="left:120px;transform:rotate(12deg)"></div><div class="ray" style="left:470px;transform:rotate(6deg)"></div><div class="ray" style="left:820px;transform:rotate(-4deg)"></div>
+    <div id="bub1"></div>
+    <div id="shark1" class="abs" style="left:0;top:1300px;width:820px;height:356px"></div>
+  </div>
+  <!-- ESCENA 2: dinosaurios -->
+  <div id="sc2" class="scene">
+    <div id="ground2"></div>
+    <div id="tree2" class="abs" style="left:40px;top:720px;width:300px;height:440px"></div>
+    <div id="dino" class="abs" style="left:0;top:620px;width:760px;height:560px"></div>
+    <div id="lake2"></div>
+    <div id="fin2" class="fin" style="left:0;top:1560px"></div>
+  </div>
+  <!-- ESCENA 3: humanos -->
+  <div id="sc3" class="scene">
+    <div id="ground3"></div>
+    <div id="tree3" class="abs" style="left:780px;top:760px;width:280px;height:430px"></div>
+    <div id="h-wrap"></div>
+    <div id="lake3"></div>
+    <div id="fin3" class="fin" style="left:0;top:1610px"></div>
+  </div>
+  <!-- ESCENA 4: Ixtapaluca -->
+  <div id="sc4" class="scene">
+    <div id="far4"></div>
+    <div id="walk4"></div><div id="street4"></div>
+    <div id="sign4"></div>
+    <div id="puddle4"></div>
+    <div id="fin4" class="fin" style="left:0;top:1450px;width:120px;height:106px"></div>
+  </div>
+  <!-- ESCENA 5: suspenso -->
+  <div id="sc5" class="scene">
+    <div id="spot5"></div>
+    <div id="crack5"></div>
+    <div id="dust5"></div>
+  </div>
+  <!-- PREMIOS -->
+  <div id="sc7" class="scene">
+    <div id="hole7"></div>
+    <div id="coins7"></div>
+    <div id="cards7">
+      <div id="cc1" class="card c1" style="left:60px;top:1560px"><div class="pl">1.er lugar</div><div class="am">$2,000</div></div>
+      <div id="cc2" class="card c2" style="left:352px;top:1560px"><div class="pl">2.º lugar</div><div class="am">$1,000</div></div>
+      <div id="cc3" class="card c3" style="left:644px;top:1560px"><div class="pl">3.er lugar</div><div class="am">$500</div></div>
+    </div>
+  </div>
+
+  <div id="glitch"></div>
+  <div id="scrim"></div>
+  <div id="flash"></div>
+
+  <!-- HUD -->
+  <div id="sub"></div>
+  <div id="ctr"></div>
+  <div id="bvo" class="bub" style="left:330px;top:760px">¡Ya hasta tiene
+tiburón! <span class="e">🦈</span><svg class="tail" style="left:30px"><polygon points="0,0 56,0 6,44"/></svg></div>
+  <div id="bva" class="bub amber" style="left:300px;top:760px">¡Mídelo y regístralo! <span class="e">📏</span><svg class="tail" style="left:430px"><polygon points="0,0 56,0 50,44"/></svg></div>
+  <div id="segu" class="segu2" style="top:1110px"><span class="e">⚠️</span> Mide <b>de día</b>, <b>desde la banqueta</b>
+y con alguien que te eche aguas <span class="e">👀</span></div>
+  <div id="panel">
+    <div id="k" class="kick" style="top:384px"><span class="e">🚧</span> BACHETÓN IXTAPALUCA 2026</div>
+    <div id="gan" class="line" style="top:470px">Ganan los 3 baches más grandes:</div>
+    <div id="pc1" class="card c1" style="left:60px;top:540px"><div class="pl">1.er lugar</div><div class="am">$2,000</div></div>
+    <div id="pc2" class="card c2" style="left:352px;top:540px"><div class="pl">2.º lugar</div><div class="am">$1,000</div></div>
+    <div id="pc3" class="card c3" style="left:644px;top:540px"><div class="pl">3.er lugar</div><div class="am">$500</div></div>
+    <div id="cierre" class="line" style="top:722px"><span class="e">⏳</span> Cierra: sábado 12 de dic., 11:59 p. m.</div>
+    <div id="cta" class="cta" style="top:790px"><span class="lbl">Liga en comentarios</span>bacheton-ixtapaluca.netlify.app</div>
+    <div id="segu3" class="segu2" style="top:906px;font-size:34px"><span class="e">⚠️</span> Mide <b>de día</b> y <b>lejos de los coches</b>,
+con alguien que te eche aguas <span class="e">👀</span></div>
+    <div id="brand" class="brand" style="left:72px;top:316px"><i>RV</i>RED VECINAL IXTAPALUCA</div>
+  </div>
+</div>
+
+<script src="../lib/personaje.js"></script>
+<script src="../lib/rv-draw.js"></script>
+<script>
+const N = 895;
+const INK = '#0B2A30';
+function sharkSVG() {
+  return '<svg viewBox="-20 0 640 280" style="width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M60 150 L-10 70 L10 150 L-10 230 Z" fill="#5E8F99" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M300 88 L345 8 L392 92 Z" fill="#5E8F99" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M30 150 C90 96 230 78 370 86 C460 92 540 116 590 150 C540 182 460 200 370 200 C240 206 100 196 30 150 Z" fill="#6FA2AC" stroke="' + INK + '" stroke-width="6"/>' +
+    '<path d="M70 162 C150 196 260 204 370 200 C460 198 530 182 586 154 C540 172 470 184 380 184 C260 186 150 178 70 162 Z" fill="#E6F1EF"/>' +
+    '<path d="M330 186 L290 256 L392 192 Z" fill="#5E8F99" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M430 118 C436 136 436 152 430 168 M452 116 C458 134 458 152 452 170 M474 118 C480 136 480 152 474 168" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>' +
+    '<circle cx="530" cy="132" r="11" fill="#061A1F"/><circle cx="534" cy="128" r="3.5" fill="#fff"/>' +
+    '<path d="M514 168 C534 176 556 174 574 162" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M528 170 L532 180 L538 171 M546 170 L550 179 L556 168" fill="#fff" stroke="' + INK + '" stroke-width="2"/>' +
+  '</svg>';
+}
+function finSVG() {
+  return '<svg viewBox="0 0 170 150" style="width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">' +
+    '<ellipse cx="85" cy="132" rx="84" ry="14" fill="#CFE6E4" opacity=".45"/>' +
+    '<path d="M20 132 C60 122 80 70 128 10 C126 64 132 104 152 132 Z" fill="#6FA2AC" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M6 136 C40 126 120 126 164 136" stroke="#F2F6F5" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>' +
+  '</svg>';
+}
+function treeSVG() {
+  return '<svg viewBox="0 0 300 440" style="width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M132 440 L138 200 L162 200 L168 440 Z" fill="#6B4A2E" stroke="' + INK + '" stroke-width="5"/>' +
+    '<path d="M150 230 L110 190 M150 270 L196 226" stroke="#6B4A2E" stroke-width="12" stroke-linecap="round"/>' +
+    '<ellipse cx="150" cy="150" rx="120" ry="110" fill="#2F8F5B" stroke="' + INK + '" stroke-width="6"/>' +
+    '<ellipse cx="96" cy="196" rx="66" ry="52" fill="#3FA36B" stroke="' + INK + '" stroke-width="5"/>' +
+    '<ellipse cx="206" cy="188" rx="64" ry="54" fill="#3FA36B" stroke="' + INK + '" stroke-width="5"/>' +
+    '<ellipse cx="150" cy="96" rx="72" ry="58" fill="#4DB37A" stroke="' + INK + '" stroke-width="5"/>' +
+  '</svg>';
+}
+function dinoSVG() {
+  return '<svg viewBox="0 0 760 560" style="width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M210 370 C140 390 70 430 0 450 C60 400 120 330 220 280 Z" fill="#E8955A" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>' +
+    '<g id="dlegs"><rect id="dl1" x="230" y="380" width="56" height="150" rx="22" fill="#D27E48" stroke="' + INK + '" stroke-width="6"/>' +
+    '<rect id="dl2" x="430" y="380" width="56" height="150" rx="22" fill="#D27E48" stroke="' + INK + '" stroke-width="6"/>' +
+    '<rect id="dl3" x="290" y="390" width="56" height="150" rx="22" fill="#E8955A" stroke="' + INK + '" stroke-width="6"/>' +
+    '<rect id="dl4" x="490" y="390" width="56" height="150" rx="22" fill="#E8955A" stroke="' + INK + '" stroke-width="6"/></g>' +
+    '<ellipse cx="380" cy="330" rx="210" ry="120" fill="#E8955A" stroke="' + INK + '" stroke-width="6"/>' +
+    '<g id="dneck"><path d="M520 280 C580 220 600 140 640 80 L690 96 C668 156 640 250 572 330 Z" fill="#E8955A" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/>' +
+    '<ellipse cx="672" cy="78" rx="58" ry="36" fill="#E8955A" stroke="' + INK + '" stroke-width="6"/>' +
+    '<circle cx="690" cy="66" r="8" fill="#061A1F"/><circle cx="693" cy="63" r="2.5" fill="#fff"/>' +
+    '<path d="M690 92 C704 96 718 92 726 84" stroke="' + INK + '" stroke-width="5" fill="none" stroke-linecap="round"/></g>' +
+    '<g fill="#C96F3D" opacity=".75"><circle cx="330" cy="280" r="18"/><circle cx="400" cy="262" r="14"/><circle cx="460" cy="300" r="16"/><circle cx="280" cy="330" r="12"/></g>' +
+  '</svg>';
+}
+function signSVG() {
+  return '<svg viewBox="0 0 400 360" style="width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect x="70" y="140" width="16" height="220" fill="#5F7E7E"/><rect x="314" y="140" width="16" height="220" fill="#5F7E7E"/>' +
+    '<rect x="10" y="20" width="380" height="150" rx="16" fill="#0B4F57" stroke="#F2F6F5" stroke-width="8"/>' +
+    '<text x="200" y="88" text-anchor="middle" font-family="Inter Display, Inter, sans-serif" font-weight="900" font-size="30" fill="#F4B740" letter-spacing="3">BIENVENIDO A</text>' +
+    '<text x="200" y="140" text-anchor="middle" font-family="Inter Display, Inter, sans-serif" font-weight="900" font-size="54" fill="#F2F6F5">IXTAPALUCA</text>' +
+  '</svg>';
+}
+function crackSVG() {
+  return '<svg viewBox="0 0 600 200" style="width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M300 100 L250 80 L200 96 L150 70 L90 88 L30 60 M300 100 L350 124 L410 104 L470 132 L540 112 L590 140 M250 80 L240 40 M410 104 L420 60 M200 96 L196 140 M470 132 L480 178" stroke="#F4B740" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+  '</svg>';
+}
+function bonesSVG() {
+  const bone = (x, y, r, l) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')"><rect x="0" y="-9" width="' + l + '" height="18" rx="9" fill="#E9E2CF" stroke="' + INK + '" stroke-width="4"/>' +
+    '<circle cx="0" cy="-10" r="13" fill="#E9E2CF" stroke="' + INK + '" stroke-width="4"/><circle cx="0" cy="10" r="13" fill="#E9E2CF" stroke="' + INK + '" stroke-width="4"/>' +
+    '<circle cx="' + l + '" cy="-10" r="13" fill="#E9E2CF" stroke="' + INK + '" stroke-width="4"/><circle cx="' + l + '" cy="10" r="13" fill="#E9E2CF" stroke="' + INK + '" stroke-width="4"/></g>';
+  return '<svg viewBox="0 0 520 220" style="width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">' + bone(30, 60, -14, 120) + bone(380, 150, 12, 110) + bone(200, 190, -4, 90) + '</svg>';
+}
+function webSVG() {
+  const web = (x, y, s, flip) => { let p = ''; const t = 'translate(' + x + ' ' + y + ') scale(' + (flip ? -s : s) + ' ' + s + ')';
+    for (let a = 0; a <= 90; a += 22.5) { const r = a * Math.PI / 180; p += '<line x1="0" y1="0" x2="' + (140 * Math.cos(r)).toFixed(1) + '" y2="' + (140 * Math.sin(r)).toFixed(1) + '"/>'; }
+    [40, 75, 110].forEach(rr => { let d = ''; for (let a = 0; a <= 90; a += 22.5) { const r = a * Math.PI / 180; d += (a ? ' L' : 'M') + (rr * Math.cos(r)).toFixed(1) + ' ' + (rr * Math.sin(r)).toFixed(1); } p += '<path d="' + d + '" fill="none"/>'; });
+    return '<g transform="' + t + '" stroke="#F2F6F5" stroke-width="3.5" opacity=".75">' + p + '</g>'; };
+  return '<svg viewBox="0 0 820 380" style="width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">' + web(40, 70, 1, false) + web(790, 80, .9, true) + '</svg>';
+}
+function coneSVG() {
+  return '<svg viewBox="0 0 86 110" style="width:100%;height:100%" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="96" width="78" height="12" rx="4" fill="#0B2A30"/>' +
+    '<path d="M33 6 L53 6 L76 98 L10 98 Z" fill="#F28C28" stroke="#0B2A30" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M27 32 L59 32 L64 52 L22 52 Z M18 68 L68 68 L72 84 L14 84 Z" fill="#F2F6F5"/></svg>';
+}
+(function build() {
+  const $ = id => document.getElementById(id);
+  let rays = ''; for (let a = 0; a < 360; a += 30) rays += '<line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(' + a + ')"/>';
+  $('rays').innerHTML = rays;
+  $('far').innerHTML = citySVG(); $('far4').innerHTML = citySVG();
+  $('gB').innerHTML = giantSVG(); $('bones').innerHTML = bonesSVG(); $('webs').innerHTML = webSVG();
+  $('finB').innerHTML = finSVG(); $('duck').innerHTML = duckSVG(); $('tcone').innerHTML = coneSVG();
+  $('shark1').innerHTML = sharkSVG(); $('tree1').innerHTML = treeSVG(); $('tree2').innerHTML = treeSVG(); $('tree3').innerHTML = treeSVG();
+  $('dino').innerHTML = dinoSVG(); $('sign4').innerHTML = signSVG(); $('puddle4').innerHTML = holeSVG(true); $('crack5').innerHTML = crackSVG();
+  ['fin2', 'fin3', 'fin4'].forEach(i => $(i).innerHTML = finSVG());
+  $('hole7').innerHTML = giantSVG();
+  // musgo en la tierra sin árboles
+  let moss = ''; for (let x = 20; x < 1080; x += 70) moss += '<div class="abs" style="left:' + x + 'px;top:1060px;width:40px;height:26px;border-radius:20px 20px 4px 4px;background:#5E9A63"></div>';
+  $('moss1').innerHTML = moss;
+  let bb = ''; const r = rng(5); for (let i = 0; i < 10; i++) bb += '<div class="bubl" id="bb' + i + '" style="left:' + (80 + r() * 900).toFixed(0) + 'px;top:' + (1400 + r() * 420).toFixed(0) + 'px"></div>';
+  $('bub1').innerHTML = bb;
+  let du = ''; for (let i = 0; i < 18; i++) du += '<div class="dust" id="du' + i + '" style="left:' + (200 + r() * 680).toFixed(0) + 'px;top:' + (1000 + r() * 500).toFixed(0) + 'px"></div>';
+  $('dust5').innerHTML = du;
+  let co = ''; for (let i = 0; i < 9; i++) co += '<div class="coin" id="co' + i + '" style="left:' + (140 + (i % 5) * 180 + r() * 40).toFixed(0) + 'px;top:0">$</div>';
+  $('coins7').innerHTML = co;
+  const T = $('track');
+  const add = (cls, x, y, w, h) => { const d = document.createElement('div'); d.className = 'abs ' + cls; d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px'; T.appendChild(d); return d; };
+  for (let x = -1500; x < 3000; x += 320) add('dash2', x, 1780, 150, 14);
+})();
+</script>
+<script src="../runtime/vendor/gsap.min.js"></script>
+<script src="../runtime/motion.js"></script>
+<script src="../lib/rv-anim.js"></script>
+<script>
+const M = Motion.film({ fps: 30, duration: N / 30, width: 1080, height: 1920, clock: 'smooth' });
+const F = s => Math.round(s * 30);
+
+// ---------- subtítulos palabra por palabra ----------
+// [inicio s, fin s, texto, opciones]  *palabra = siempre ámbar
+const PAGES = [
+  [0.10, 2.96, 'Los *tiburones existen desde antes que los *árboles.', { full: true, big: true }],
+  [3.08, 4.84, 'Desde antes que los *dinosaurios.'],
+  [4.98, 6.50, 'Desde antes que los *humanos.'],
+  [6.64, 8.26, 'Desde antes que *Ixtapaluca.'],
+  [8.60, 11.20, 'Pero hay algo que se siente igual de *antiguo…'],
+  [11.40, 12.87, '*el *bache *de *tu *calle.', { big: true }],
+  [14.80, 18.70, 'Bachetón Ixtapaluca: premios de *$500, *$1,000… ¡y *$2,000 pesos!', { at: [14.80, 15.30, 16.11, 16.55, 16.85, 17.55, 18.02, 18.15, 18.55] }],
+  [18.75, 20.31, 'Para los *3 baches más *grandes.'],
+  [22.00, 25.04, 'De *día, desde la *banqueta y con alguien que te eche *aguas.'],
+  [25.25, 26.70, 'Cierra el *12 *de *diciembre,', { top: 1040 }],
+  [26.79, 28.96, 'antes de que cumpla otro *millón *de *años.', { top: 1040 }]
+];
+(function subs() {
+  const host = document.getElementById('sub');
+  PAGES.forEach((p, pi) => {
+    const [a, b, text, o] = [p[0], p[1], p[2], p[3] || {}];
+    const words = text.split(' ');
+    const div = document.createElement('div'); div.className = 'page' + (o.big ? ' big' : ''); div.id = 'pg' + pi;
+    div.innerHTML = words.map((w, i) => '<span class="w" id="w' + pi + '_' + i + '">' + w.replace(/^\*/, '') + '</span>').join(' ');
+    if (o.top) div.style.top = (o.top - 246) + 'px';
+    host.appendChild(div);
+    const next = PAGES[pi + 1] ? PAGES[pi + 1][0] : b + .3;
+    const end = Math.min(next, b + .5);
+    M.show('#pg' + pi, pi === 0 ? 0 : F(a), F(end));
+    // tiempos por palabra: proporcionales a las letras
+    let ts = o.at;
+    if (!ts) { const L = words.map(w => w.replace(/^\*/, '').length + 2), S = L.reduce((x, y) => x + y, 0); let acc = 0; ts = L.map(l => { const t = a + (b - a) * acc / S; acc += l; return t; }); }
+    words.forEach((w, i) => {
+      const id = '#w' + pi + '_' + i, key = w[0] === '*', f = F(ts[i]), fn = i + 1 < words.length ? F(ts[i + 1]) : F(b) + 4;
+      if (!o.full) { P(id, 'opacity', 0); step(id, 'opacity', f, 1); P(id, 'scale', 1.25); hold(id, 'scale', f); to(id, 'scale', f + 4, 1, 'softLand'); }
+      P(id, 'color', key ? '#F4B740' : '#F2F6F5');
+      step(id, 'color', f, '#F4B740'); if (!key) step(id, 'color', fn, '#F2F6F5');
+    });
+    if (pi > 0 && !o.full) M.enter('#pg' + pi, { at: F(a), frames: 6, ease: 'snapSettle', from: { y: 18, scale: .97 } });
+  });
+})();
+
+// ---------- contador ----------
+const CT = [
+  [0, '~450', 'MILLONES DE AÑOS', '<span class="e">🦈</span> Tiburones'],
+  [72, '~430', 'MILLONES DE AÑOS', '…'], [75, '~410', 'MILLONES DE AÑOS', '…'], [78, '~385', 'MILLONES DE AÑOS', '<span class="e">🌳</span> Primeros árboles'],
+  [93, '~340', 'MILLONES DE AÑOS', '…'], [96, '~290', 'MILLONES DE AÑOS', '…'], [99, '~230', 'MILLONES DE AÑOS', '<span class="e">🦕</span> Dinosaurios'],
+  [150, '~120', 'MILLONES DE AÑOS', '…'], [153, '~40', 'MILLONES DE AÑOS', '…'], [156, '~300', 'MIL AÑOS', '<span class="e">🧍</span> Humanos'],
+  [200, '~1,000', 'AÑOS', '…'], [203, '~100', 'AÑOS', '…'], [206, 'HOY', '', '<span class="e">🏙️</span> Ixtapaluca'],
+  [262, '¿?', '', '…'], [270, 'HOY', '', '<span class="e">🏙️</span> Ixtapaluca'], [276, '¿?', '', '…'], [300, '¿~450?', 'MILLONES DE AÑOS', '…'], [306, '¿?', '', '…'],
+  [344, '¿~450?', 'MILLONES DE AÑOS', '<span class="e">🕳️</span> El bache de tu calle'],
+  [444, '$0', 'PREMIOS', '<span class="e">🏆</span> Bachetón'],
+  [498, '$200', 'PREMIOS', '<span class="e">🏆</span> Bachetón'], [501, '$400', 'PREMIOS', '<span class="e">🏆</span> Bachetón'], [504, '$500', 'PREMIO', '3.er lugar'],
+  [520, '$700', 'PREMIO', '…'], [524, '$900', 'PREMIO', '…'], [527, '$1,000', 'PREMIO', '2.º lugar'],
+  [535, '$1,400', 'PREMIO', '…'], [539, '$1,800', 'PREMIO', '…'], [543, '$2,000', 'PREMIO', '1.er lugar <span class="e">🏆</span>']
+];
+const CT_END = 756;
+(function counter() {
+  const host = document.getElementById('ctr');
+  CT.forEach((c, i) => {
+    const d = document.createElement('div'); d.className = 'cs'; d.id = 'cs' + i;
+    d.innerHTML = '<div class="n">' + c[1] + '</div><div class="u">' + (c[2] ? '<span class="a">' + c[2] + '</span>' : '') + '<span class="b">' + c[3] + '</span></div>';
+    host.appendChild(d);
+    M.show('#cs' + i, c[0], CT[i + 1] ? CT[i + 1][0] : CT_END);
+  });
+  M.show('#ctr', 0, CT_END);
+  const ks = [[0, 1]];
+  [78, 99, 156, 206, 344, 504, 527, 543].forEach(f => { ks.push([f, 1]); ks.push([f + 2, 1.08, 'whip']); ks.push([f + 8, 1, 'softLand']); });
+  M.kf('#ctr', 'scale', ks);
+  M.kf('#ctr', 'borderColor', [[0, '#F4B740'], [262, '#F4B740'], [262, '#E07A5F'], [340, '#E07A5F'], [344, '#F4B740']]);
+  M.kf('#glitch', 'opacity', [[0, 0], [262, 0], [263, .9], [266, 0], [276, 0], [277, .9], [280, 0], [300, 0], [301, .9], [304, 0], [306, 0], [307, .8], [310, 0], [342, 0], [343, 1], [348, 0, 'softLand']]);
+})();
+
+// ---------- escenas (corte con golpe de cámara cada 1.5-3 s) ----------
+const SC = [['#sc1', 0, 92], ['#sc2', 92, 149], ['#sc3', 149, 199], ['#sc4', 199, 257], ['#sc5', 257, 342], ['#sc7', 444, 612]];
+SC.forEach(([id, a, b]) => { M.show(id, a, b); if (a > 0) M.kf(id, 'scale', [[0, 1.1], [a, 1.1], [a + 8, 1, 'softLand']]); });
+M.show('#scB', 342, N);
+
+// escena 1: el tiburón cruza; al decir "árboles" brota el primer árbol
+M.kf('#shark1', 'x', [[0, 120], [92, 420, 'cruise']]);
+M.kf('#shark1', 'y', [[0, 0], [20, -18, 'softInOut'], [42, 6, 'softInOut'], [64, -14, 'softInOut'], [92, 4, 'softInOut']]);
+M.kf('#shark1', 'rotation', [[0, -2], [20, 2, 'softInOut'], [42, -2, 'softInOut'], [64, 2, 'softInOut'], [92, -1, 'softInOut']]);
+M.kf('#tree1', 'scale', [[0, 0], [70, 0], [80, 1.08, 'whip'], [86, 1, 'softLand']]);
+for (let i = 0; i < 10; i++) M.kf('#bb' + i, 'y', [[0, 0], [92, -260 - i * 14, 'cruise']]);
+// escena 2: llega el dinosaurio; la aleta sigue ahí
+M.kf('#dino', 'x', [[0, 700], [92, 700], [130, 300, 'softLand']]);
+M.kf('#dneck', 'rotation', [[0, 0], [130, 0], [136, -5, 'softInOut'], [142, 2, 'softInOut'], [149, 0, 'softInOut']], {});
+gsap.set('#dneck', { svgOrigin: '540 300' });
+M.kf('#fin2', 'x', [[0, 820], [92, 820], [149, 260, 'cruise']]);
+// escena 3: humanos (el vecino entra y saluda); la aleta sigue
+document.getElementById('h-wrap').outerHTML = walkerHTML('h');
+mountCharacter('h', 'vecino');
+const h = rig('h', { x: -380, pup: 6 });
+P('#h-depth', 'y', -10);
+to(h('walker'), 'x', 149, -380); to(h('walker'), 'x', 176, 330, 'softLand');
+runCycle(h, 149, 172, { period: 10, leg: 22, arm: 20, armR: 10, bob: 10 });
+limbs(h, 176, { legL: 0, legR: 0 }, 'softLand');
+wave(h, 178, 199, 'armL'); look(h, 178, 0, 2);
+M.kf('#fin3', 'x', [[0, 120], [149, 120], [199, 760, 'cruise']]);
+// escena 4: Ixtapaluca hoy; la aleta en un charco de la calle
+M.kf('#far4', 'x', [[0, 0], [199, 0], [257, -120, 'cruise']]);
+M.kf('#fin4', 'x', [[0, 300], [199, 300], [228, 520, 'softInOut'], [257, 330, 'softInOut']]);
+M.kf('#fin4', 'scaleX', [[0, 1], [228, 1], [230, -1], [257, -1]]);
+// escena 5: suspenso: la grieta crece, polvo, empujón lento de cámara
+M.kf('#sc5', 'scale', [[0, 1.1], [257, 1.1], [265, 1, 'softLand'], [340, 1.22, 'cruise']]);
+gsap.set('#crack5', { transformOrigin: '50% 50%' });
+M.kf('#crack5', 'scaleX', [[0, .05], [262, .05], [280, .4, 'whip'], [300, .6, 'softLand'], [318, 1, 'whip']]);
+M.kf('#spot5', 'opacity', [[0, .3], [257, .3], [290, .8, 'softInOut'], [310, .5, 'softInOut'], [336, 1, 'softInOut']]);
+for (let i = 0; i < 18; i++) M.kf('#du' + i, 'y', [[0, 0], [257, 0], [340, -80 - (i % 5) * 30, 'cruise']]);
+
+// ---------- escena B: el bache antiguo ----------
+document.getElementById('vo-wrap').outerHTML = walkerHTML('vo');
+document.getElementById('va-wrap').outerHTML = walkerHTML('va');
+mountCharacter('vo', 'vecino'); mountCharacter('va', 'vecina', 120);
+const vo = rig('vo', { x: -120, pup: 6, depth: -262 });
+const va = rig('va', { x: 1300, pup: -6, depth: -262 });
+M.show('#flash', 342, 352);
+M.kf('#flash', 'opacity', [[0, 0], [342, 0], [343, .9], [352, 0, 'softLand']]);
+// aleta que da vueltas en el bache
+(function () { const kx = [[0, 330]], ks = [[0, 1]]; let x = 330, d = 1;
+  for (let f = 342; f < N; f += 46) { const nx = d > 0 ? 740 : 330; kx.push([f + 44, nx, 'softInOut']); ks.push([f + 44, d]); ks.push([f + 46, -d]); x = nx; d = -d; }
+  M.kf('#finB', 'x', kx); M.kf('#finB', 'scaleX', ks); })();
+gsap.set('#finB', { y: 1440 });
+M.kf('#finB', 'y', [[0, 1440], [342, 1500], [354, 1440, 'whip']]);
+(function () { const ky = [[0, 0]], kr = [[0, 0]]; for (let f = 350, k = 1; f <= N; f += 12, k = -k) { ky.push([f, 4 * k, 'softInOut']); kr.push([f, 6 * k, 'softInOut']); }
+  M.kf('#duck', 'y', ky); M.kf('#duck', 'rotation', kr); })();
+M.kf('#duckw', 'x', [[0, 0], [400, 0], [414, 150, 'whip']]);   // el patito se aleja de la aleta
+// el vecino: susto y "¡Ya hasta tiene tiburón!"
+to(vo('lean'), 'rotation', 392, -8, 'whip'); limbs(vo, 392, { armL: 70, armR: -80 }, 'whip');
+to(vo('brows'), 'y', 392, -14, 'whip'); step(vo('eyes'), 'scaleY', 392, 1.2); look(vo, 392, 8, 6);
+talk(vo, 393, 436); bubble('#bvo', 390, 440, 40);
+to(vo('lean'), 'rotation', 446, 0, 'softLand'); limbs(vo, 448, { armL: 0, armR: 0 }, 'softLand'); step(vo('eyes'), 'scaleY', 448, 1); to(vo('brows'), 'y', 450, 0, 'softLand');
+blink(vo, 470); breathe(vo, 450, N);
+// premios: el bache crece con cada premio y caen monedas
+M.kf('#hole7', 'scale', [[0, .35], [444, .35], [504, .35], [508, .6, 'whip'], [527, .6], [531, .85, 'whip'], [543, .85], [547, 1.15, 'whip'], [556, 1.08, 'softLand']]);
+for (let i = 0; i < 9; i++) { const f0 = 504 + (i % 3) * 20 + Math.floor(i / 3) * 4;
+  M.kf('#co' + i, 'y', [[0, -120], [f0, -120], [f0 + 18, 1100 + (i % 2) * 60, 'gentleIn']]);
+  M.kf('#co' + i, 'rotation', [[0, 0], [f0, 0], [f0 + 18, 300]]); }
+M.enter('#cc3', { at: 566, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+M.enter('#cc2', { at: 572, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+M.enter('#cc1', { at: 578, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+// la vecina llega por la banqueta, mide y se queda echando aguas con el vecino
+M.show('#va-walker', 600);
+to(va('walker'), 'x', 600, 1300); to(va('walker'), 'x', 626, 640, 'cruise'); to(va('walker'), 'x', 634, 610, 'softLand');
+runCycle(va, 600, 628, { period: 14, leg: 15, arm: 14, armR: 8, bob: 9, pony: true });
+limbs(va, 636, { legL: 0, legR: 0, armL: 0, armR: -40 }, 'softLand');
+talk(va, 616, 656); bubble('#bva', 614, 662, 440);
+look(va, 616, -6, 4); look(vo, 620, 8, 0);
+M.kf('#largo', 'scaleX', [[0, 0], [632, 0], [652, 1, 'whip']]);
+M.kf('#ancho', 'scaleY', [[0, 0], [646, 0], [662, 1, 'whip']]);
+M.enter('#lbl-l', { at: 652, frames: 8, ease: 'snapSettle', from: { scale: .3 } });
+M.enter('#lbl-a', { at: 662, frames: 8, ease: 'snapSettle', from: { scale: .3 } });
+M.enter('#tcone', { at: 668, frames: 9, ease: 'snapSettle', from: { y: -60, scale: .6 } });
+limbs(va, 676, { armR: 0 }, 'softLand'); breathe(va, 640, N);
+// el vecino echa aguas: voltea a la calle
+look(vo, 680, -8, 0); to(vo('head'), 'rotation', 682, -6, 'softLand'); to(vo('head'), 'rotation', 720, 0, 'softLand'); look(vo, 722, 6, 0);
+M.show('#segu', 0, 0);
+// cierre en panel
+M.kf('#scrim', 'opacity', [[0, 0], [756, 0], [776, 1, 'softInOut']]);
+M.enter('#brand', { at: 758, frames: 10, ease: 'snapSettle', from: { scale: .7 } });
+M.enter('#k', { at: 760, frames: 10, ease: 'snapSettle', from: { y: -30, scale: .8 } });
+M.enter('#gan', { at: 766, frames: 10, ease: 'softLand', from: { y: 30 } });
+M.enter('#pc1', { at: 772, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+M.enter('#pc2', { at: 777, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+M.enter('#pc3', { at: 782, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+M.enter('#cierre', { at: 760, frames: 10, ease: 'softLand', from: { y: 30 } });
+M.enter('#cta', { at: 792, frames: 12, ease: 'snapSettle', from: { y: 40, scale: .8 } });
+M.enter('#segu3', { at: 800, frames: 10, ease: 'softLand', from: { y: 20 } });
+M.kf('#cta', 'rotation', [[0, 0], [840, 0], [844, -2, 'softInOut'], [848, 2, 'softInOut'], [852, 0, 'softLand']]);
+wave(va, 790, 880, 'armL'); wave(vo, 800, 880, 'armR');
+// cámara de la escena B
+M.camera('#cam', [[0, { scale: 1.45, x: 0, y: -330 }], [342, { scale: 1.45, x: 0, y: -330 }], [356, { scale: 1.1, x: 40, y: -120 }, 'softLand'],
+  [386, { scale: 1.1, x: 40, y: -120 }], [396, { scale: 1, x: 80, y: -40 }, 'softInOut'],
+  [612, { scale: 1, x: 80, y: -40 }], [630, { scale: .95, x: 0, y: -40 }, 'softInOut'],
+  [756, { scale: .95, x: 0, y: -40 }], [780, { scale: .72, x: 0, y: 262 }, 'softInOut']], { origin: '540px 1440px' });
+
+flush();
+window.__ready = Motion.loaded().then(() => { if (/selftest/.test(location.search)) Motion.selfTest(M, { samples: 24 }); });
+</script>
+</body>
+</html>

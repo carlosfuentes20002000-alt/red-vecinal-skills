@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel Tipos de vecinos</title>
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="../lib/rv.css">
+<style>
+  .lab{position:absolute;left:60px;top:684px;display:inline-flex;align-items:center;gap:16px;background:#061A1F;color:#F2F6F5;
+    font-weight:900;font-size:46px;letter-spacing:-.015em;padding:10px 30px 12px 12px;border-radius:999px;white-space:pre;
+    box-shadow:0 8px 0 rgba(6,26,31,.35)}
+  .lab .n{width:64px;height:64px;border-radius:50%;background:#F4B740;color:#061A1F;display:flex;align-items:center;justify-content:center;font-size:40px;flex:none}
+  .lab.gold{background:#F4B740;color:#061A1F}
+  .lab.gold .n{background:#061A1F;color:#F4B740}
+  #clipw{position:absolute;left:-2000px;top:0;width:5000px;height:1486px;overflow:hidden}
+  #clipi{position:absolute;left:2000px;top:0;width:10px;height:10px}
+  .prop{position:absolute;left:0;top:0}
+  .prop svg{width:100%;height:100%;display:block;overflow:visible}
+  #tire{width:150px;height:150px;margin:-75px 0 0 -75px}
+  #sign{width:210px;height:230px;margin:-230px 0 0 -105px;transform-origin:50% 100%}
+  .eye{position:absolute;width:62px;height:44px;margin:-22px 0 0 -31px;border-radius:50%;background:#F2F6F5;border:4px solid #061A1F}
+  .eye i{position:absolute;left:22px;top:10px;width:18px;height:18px;border-radius:50%;background:#061A1F}
+  #heart{position:absolute;font-family:"Noto Color Emoji";font-size:64px;left:620px;top:1360px}
+  .speed{position:absolute;height:8px;border-radius:4px;background:#F2F6F5;opacity:0}
+  .tape{position:absolute;background:repeating-linear-gradient(90deg,#F4B740 0 22px,#0B2A30 22px 25px);border:3px solid #B9851C}
+  #largo{left:384px;top:1528px;width:340px;height:18px;transform-origin:0 50%}
+  #ancho{left:748px;top:1446px;width:18px;height:84px;transform-origin:50% 0;background:repeating-linear-gradient(180deg,#F4B740 0 18px,#0B2A30 18px 21px)}
+  .tlab{position:absolute;font-weight:900;font-size:32px;color:#061A1F;background:#F2F6F5;border-radius:12px;padding:4px 14px;letter-spacing:.06em;box-shadow:0 5px 0 rgba(6,26,31,.35)}
+  #flash{position:absolute;inset:0;background:#FFFFFF;opacity:0}
+  #scrim{position:absolute;left:30px;top:294px;width:1020px;height:866px;border-radius:40px;background:rgba(6,26,31,.9);box-shadow:0 14px 0 rgba(6,26,31,.3);opacity:0}
+  .card{height:150px;width:276px}
+  .card .am{font-size:58px}
+  .big{position:absolute;left:72px;font-weight:900;font-size:62px;line-height:1.02;letter-spacing:-.02em;white-space:pre;text-shadow:0 6px 0 rgba(6,26,31,.4)}
+  .big b{color:#F4B740}
+  #tcone{position:absolute;left:640px;top:1318px;width:86px;height:110px}
+  #tcone svg{width:100%;height:100%;overflow:visible}
+  .segu2{position:absolute;left:60px;background:#061A1F;border:5px solid #F4B740;color:#F2F6F5;border-radius:22px;padding:10px 22px 12px;font-weight:900;font-size:34px;letter-spacing:-.01em;white-space:pre;box-shadow:0 8px 0 rgba(6,26,31,.35)}
+  .segu2.big{font-size:38px;line-height:1.18;padding:14px 26px 16px;border-width:6px}
+  .segu2 b{color:#F4B740}
+  .glub{position:absolute;width:22px;height:22px;border-radius:50%;border:4px solid #CFE6E4;opacity:0}
+  #main.day #glow{display:none}
+  #main.day polygon[fill="url(#cone)"],#main.day circle[opacity=".28"]{display:none}
+  #main.day{background:linear-gradient(180deg,#1E8C95 0%,#3AA0A8 30%,#79C1BD 54%,#C6E6DE 66%,#1C3035 66.1%)}
+  #main.day #far rect[fill="#F4B740"]{fill:#8FC2BF}
+  #main.day #far rect[fill="#0B2A30"]{fill:#2C6268}
+  #main.day rect[fill="#FFE3A3"]{fill:#9FB4B3}
+  .sun{position:absolute;left:808px;top:62px;width:220px;height:220px}
+  .sun svg{width:100%;height:100%;overflow:visible}
+</style>
+</head>
+<body>
+<div id="main" class="day">
+  <div class="sun"><svg viewBox="-110 -110 220 220"><circle r="84" fill="#F4B740" opacity=".18"/><g stroke="#F4B740" stroke-width="12" stroke-linecap="round"><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(0)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(30)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(60)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(90)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(120)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(150)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(180)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(210)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(240)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(270)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(300)"/><line x1="0" y1="-66" x2="0" y2="-96" transform="rotate(330)"/></g><circle r="50" fill="#F4B740"/><circle r="50" fill="none" stroke="#FFE3A3" stroke-width="6" opacity=".7"/></svg></div>
+  <div id="glow"></div>
+  <div id="cam"><div id="cam2">
+    <div id="far"></div>
+    <div id="sidewalk"></div><div id="curb"></div><div id="street"></div>
+    <div id="track"></div>
+    <div id="eyes"><div id="eyeL" class="eye" style="left:505px;top:1478px"><i id="pl"></i></div><div id="eyeR" class="eye" style="left:600px;top:1478px"><i id="pr"></i></div></div>
+    <div id="heart">❤️</div>
+    <div id="tcone"></div>
+    <div id="rings"></div>
+    <div id="clipw"><div id="clipi">
+      <div id="tire" class="prop"></div>
+      <div id="sign" class="prop"></div>
+      <div id="v4-wrap"></div>
+    </div></div>
+    <div id="largo" class="tape"></div><div id="ancho" class="tape"></div>
+    <div id="lbl-l" class="tlab" style="left:470px;top:1556px">LARGO</div>
+    <div id="lbl-a" class="tlab" style="left:782px;top:1462px">ANCHO</div>
+    <div id="speeds"></div>
+    <div id="f1-wrap"></div><div id="va-wrap"></div>
+    <div id="drops"></div>
+  </div></div>
+
+  <div id="scrim"></div>
+  <div id="flash"></div>
+  <!-- HUD -->
+  <div id="hook" class="hook" style="top:368px">Tipos de vecinos
+frente a un <b>bache</b> <span class="e">👇</span></div>
+  <div id="bchip" class="chip" style="left:60px;top:560px;font-size:33px;line-height:1.12;white-space:pre;border-radius:28px;padding:10px 24px 12px"><span class="e">🚧</span> Bachetón: concurso de los baches más grandes
+Premios de <b>$2,000, $1,000 y $500</b></div>
+  <div id="safe" class="segu2" style="top:782px"><span class="e">⚠️</span> Mide <b>de día</b> y <b>lejos de los coches</b></div>
+  <div id="t1" class="lab"><span class="n">1</span>El piloto de F1 <span class="e">🏎️</span></div>
+  <div id="t2" class="lab"><span class="n">2</span>El que le pone llanta <span class="e">🛞</span></div>
+  <div id="t3" class="lab"><span class="n">3</span>El que ya le puso nombre</div>
+  <div id="t4" class="lab"><span class="n">4</span>El que siempre cae <span class="e">📱</span></div>
+  <div id="t5" class="lab gold"><span class="n">5</span>El que lo mide y lo registra <span class="e">🏆</span></div>
+  <div id="b1" class="bub" style="left:420px;top:782px">¡Ni lo toqué! <span class="e">😎</span><svg class="tail" style="left:330px"><polygon points="0,0 56,0 50,44"/></svg></div>
+  <div id="b2" class="bub" style="left:330px;top:782px">Listo. Ya avisé. <span class="e">👌</span><svg class="tail" style="left:20px"><polygon points="0,0 56,0 6,44"/></svg></div>
+  <div id="b3" class="bub amber" style="left:250px;top:782px">¡Buenos días,
+Bachito! <span class="e">☀️</span><svg class="tail" style="left:400px"><polygon points="0,0 56,0 50,44"/></svg></div>
+  <div id="b4" class="bub" style="left:560px;top:1060px">Estoy bien… <span class="e">👍</span><svg class="tail" style="left:20px"><polygon points="0,0 56,0 6,44"/></svg></div>
+  <div id="bag" class="bub" style="left:300px;top:930px">¡Yo te echo aguas! <span class="e">👀</span><svg class="tail" style="left:20px"><polygon points="0,0 56,0 6,44"/></svg></div>
+  <div id="reg" class="chip" style="left:620px;top:1066px">¡Registrado! ✓</div>
+
+  <div id="k" class="kick" style="top:384px"><span class="e">🚧</span> BACHETÓN IXTAPALUCA 2026</div>
+  <div id="que" class="big" style="top:456px">El concurso de los
+<b>baches más grandes</b></div>
+  <div id="gan" class="line" style="top:604px">Premios para los 3 más grandes:</div>
+  <div id="cc1" class="card c1" style="left:60px;top:666px"><div class="pl">1.er lugar</div><div class="am">$2,000</div></div>
+  <div id="cc2" class="card c2" style="left:352px;top:666px"><div class="pl">2.º lugar</div><div class="am">$1,000</div></div>
+  <div id="cc3" class="card c3" style="left:644px;top:666px"><div class="pl">3.er lugar</div><div class="am">$500</div></div>
+  <div id="cierre" class="line" style="top:846px"><span class="e">⏳</span> Cierra: sábado 12 de dic., 11:59 p. m.</div>
+  <div id="cta" class="cta" style="top:912px"><span class="lbl">Liga en comentarios</span>bacheton-ixtapaluca.netlify.app</div>
+  <div id="segu" class="segu2 big" style="top:1024px"><span class="e">⚠️</span> Mide <b>de día</b> y <b>lejos de los coches</b>,
+con alguien que te eche aguas <span class="e">👀</span></div>
+  <div id="brand" class="brand" style="left:72px;top:316px"><i>RV</i>RED VECINAL IXTAPALUCA</div>
+  <div id="b6" class="bub amber" style="left:250px;top:1172px">¿Ya mediste tu bache?
+Regístralo <span class="e">👇</span><svg class="tail" style="left:390px"><polygon points="0,0 56,0 50,44"/></svg></div>
+</div>
+
+<script src="../lib/personaje.js"></script>
+<script src="../lib/rv-draw.js"></script>
+<script>
+const N = 690;
+function tireSVG() {
+  let tr = '';
+  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+    tr += '<line x1="' + (75 + c * 56).toFixed(1) + '" y1="' + (75 + s * 56).toFixed(1) + '" x2="' + (75 + c * 69).toFixed(1) + '" y2="' + (75 + s * 69).toFixed(1) + '" stroke="#3A4447" stroke-width="7"/>'; }
+  return '<svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg"><circle cx="75" cy="75" r="70" fill="#1A2022" stroke="#061A1F" stroke-width="5"/>' + tr +
+    '<circle cx="75" cy="75" r="40" fill="#7C9998" stroke="#061A1F" stroke-width="4"/><circle cx="75" cy="75" r="26" fill="#4E6668"/>' +
+    '<circle cx="75" cy="56" r="5" fill="#2E474D"/><circle cx="92" cy="80" r="5" fill="#2E474D"/><circle cx="58" cy="80" r="5" fill="#2E474D"/></svg>';
+}
+function signSVG() {
+  return '<svg viewBox="0 0 210 230" xmlns="http://www.w3.org/2000/svg"><rect x="98" y="80" width="14" height="150" rx="5" fill="#8A5A2B" stroke="#061A1F" stroke-width="4"/>' +
+    '<g transform="rotate(-6 105 60)"><path d="M10 14 L200 6 L204 108 L14 116 Z" fill="#D9B477" stroke="#061A1F" stroke-width="5"/>' +
+    '<text x="107" y="80" text-anchor="middle" font-family="Inter Display,Inter,sans-serif" font-weight="900" font-size="54" fill="#C0392B">¡AGUAS!</text></g></svg>';
+}
+(function build() {
+  document.getElementById('far').innerHTML = citySVG();
+  const T = document.getElementById('track');
+  const add = (cls, x, y, w, h, html, id) => { const d = document.createElement('div'); d.className = 'abs ' + cls; if (id) d.id = id;
+    d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px'; d.innerHTML = html || ''; T.appendChild(d); return d; };
+  for (let x = -1500; x < 3000; x += 320) add('dash2', x, 1760, 150, 14);
+  [-60, 1180].forEach(x => add('lamp', x, 604, 260, 600, lampSVG()));
+  (function texture() { const r2 = rng(33); let x = -1200;
+    while (x < 2600) { const w = 110 + r2() * 170, h = 26 + r2() * 34, y = 1580 + r2() * 300;
+      if (x < 250 || x > 860) { const d = add('patch', Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+        d.style.background = r2() < .5 ? '#16282C' : '#22383D'; d.style.borderRadius = '8px'; }
+      x += 160 + r2() * 260; } })();
+  add('hole', 320, 1395, 460, 160, holeSVG(true), 'hole');
+  document.getElementById('tire').innerHTML = tireSVG();
+  document.getElementById('tcone').innerHTML = '<svg viewBox="0 0 86 110" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="96" width="78" height="12" rx="4" fill="#0B2A30"/><path d="M33 6 L53 6 L76 98 L10 98 Z" fill="#F28C28" stroke="#0B2A30" stroke-width="4" stroke-linejoin="round"/><path d="M27 32 L59 32 L64 52 L22 52 Z M18 68 L68 68 L72 84 L14 84 Z" fill="#F2F6F5"/></svg>';
+  document.getElementById('sign').innerHTML = signSVG();
+  const R = document.getElementById('rings');
+  for (let i = 0; i < 3; i++) { const d = document.createElement('div'); d.className = 'abs'; d.id = 'rg' + i;
+    d.style.cssText = 'left:552px;top:1484px;width:220px;height:60px;margin:-30px 0 0 -110px;border:6px solid #CFE6E4;border-radius:50%;opacity:0'; R.appendChild(d); }
+  const S = document.getElementById('speeds');
+  [[1180, 140], [1250, 220], [1320, 120], [1100, 180]].forEach(([y, w], i) => { const d = document.createElement('div'); d.className = 'speed'; d.id = 'sp' + i;
+    d.style.cssText += 'left:0;top:' + y + 'px;width:' + w + 'px'; S.appendChild(d); });
+  const D = document.getElementById('drops');
+  for (let i = 0; i < 8; i++) { const d = document.createElement('div'); d.className = 'drop'; d.id = 'dr' + i; D.appendChild(d); }
+  for (let i = 0; i < 3; i++) { const d = document.createElement('div'); d.className = 'glub'; d.id = 'gl' + i; d.style.left = (540 + i * 22) + 'px'; d.style.top = '1470px'; D.appendChild(d); }
+})();
+</script>
+<script src="../runtime/vendor/gsap.min.js"></script>
+<script src="../runtime/motion.js"></script>
+<script src="../lib/rv-anim.js"></script>
+<script>
+const M = Motion.film({ fps: 30, duration: N / 30, width: 1080, height: 1920, clock: 'smooth' });
+document.getElementById('f1-wrap').outerHTML = walkerHTML('f1');
+document.getElementById('va-wrap').outerHTML = walkerHTML('va');
+document.getElementById('v4-wrap').outerHTML = walkerHTML('v4');
+mountCharacter('f1', 'vecino'); mountCharacter('va', 'vecina'); mountCharacter('v4', 'vecino');
+const PHONE = id => '<g id="' + id + '"><rect x="66" y="444" width="46" height="80" rx="9" fill="#061A1F"/><rect x="71" y="452" width="36" height="60" rx="5" fill="#0F7C86"/><circle cx="89" cy="518" r="3" fill="#9FB4B3"/></g>';
+document.getElementById('v4-armL').insertAdjacentHTML('beforeend', PHONE('v4-phone'));
+document.getElementById('va-armL').insertAdjacentHTML('beforeend', PHONE('va-phone'));
+const f1 = rig('f1', { x: -520, depth: 60 });
+const va = rig('va', { x: 20 });
+const v4 = rig('v4', { x: -420, depth: 36, pupY: 6 });
+const CUT = [0, 100, 200, 300, 400, 520];
+
+// ---------- 1. EL PILOTO DE F1 (0-100) ----------
+M.show('#f1-walker', 0, 100);
+to(f1('walker'), 'x', 4, -520); to(f1('walker'), 'x', 46, 470); to(f1('walker'), 'x', 62, 700, 'softLand');
+to(f1('depth'), 'y', 22, 60); to(f1('depth'), 'y', 32, -80, 'softInOut'); to(f1('depth'), 'y', 44, -80); to(f1('depth'), 'y', 54, 50, 'softInOut');
+to(f1('lean'), 'rotation', 8, 12, 'softLand'); to(f1('lean'), 'rotation', 30, -6, 'softInOut'); to(f1('lean'), 'rotation', 44, 16, 'softInOut');
+to(f1('lean'), 'rotation', 54, -14, 'whip'); to(f1('lean'), 'rotation', 66, 0, 'softLand');
+runCycle(f1, 4, 50, { period: 8, leg: 32, arm: 40, armR: 34, bob: 12 });
+limbs(f1, 54, { legL: 26, legR: -14, armL: 36, armR: -60 }, 'whip'); limbs(f1, 66, { legL: 0, legR: 0, armL: 8, armR: -150 }, 'softLand');
+limbs(f1, 76, { armR: -140 }, 'softInOut'); limbs(f1, 86, { armR: -150 }, 'softInOut');
+step(f1('eyes'), 'scaleY', 66, .55);   // mirada de "cool"
+look(f1, 68, -5, 0);
+for (let i = 0; i < 4; i++) { M.kf('#sp' + i, 'x', [[0, -300], [8 + i * 3, -300], [52, 380 + i * 40]]);
+  M.kf('#sp' + i, 'opacity', [[0, 0], [8 + i * 3, 0], [12 + i * 3, .7], [50, .7], [60, 0, 'softInOut']]); }
+bubble('#b1', 66, 98, 360);
+
+// ---------- 2. EL QUE LE PONE LLANTA (100-200) ----------
+// la vecina avienta la llanta, rueda y se queda parada en el bache; le clava el letrero
+M.show('#va-walker', 100, 300); M.show('#va-walker', 400);
+gsap.set('#tire', { x: 120, y: 1366 });
+M.show('#tire', 104, 200);
+M.kf('#tire', 'x', [[0, 120], [104, 120], [128, 552, 'softInOut']]);
+M.kf('#tire', 'y', [[0, 1366], [124, 1366], [131, 1452, 'gentleIn'], [136, 1438, 'softLand'], [140, 1448, 'softLand']]);
+M.kf('#tire', 'rotation', [[0, 0], [104, 0], [128, 340, 'softInOut'], [136, 352, 'softLand'], [144, 346, 'softInOut'], [152, 350, 'softLand']]);
+gsap.set('#sign', { x: 552, y: 1452 });
+M.show('#sign', 140, 200);
+M.kf('#sign', 'y', [[0, 1600], [140, 1600], [148, 1380, 'whip'], [154, 1392, 'softLand']]);
+M.kf('#sign', 'rotation', [[0, 0], [148, 0], [152, -7, 'softInOut'], [158, 5, 'softInOut'], [164, -2, 'softInOut'], [170, 0, 'softLand']]);
+limbs(va, 100, { armR: -20 }); limbs(va, 104, { armR: -90 }, 'whip'); limbs(va, 116, { armR: -20 }, 'softLand');
+look(va, 106, 7, 4);
+limbs(va, 146, { armL: 34, armR: -34 }, 'softLand');   // orgullosa
+to(va('lean'), 'rotation', 146, -4, 'softLand'); to(va('lean'), 'rotation', 196, 0, 'softInOut');
+to(va('head'), 'rotation', 150, 6, 'softLand'); to(va('head'), 'rotation', 162, -2, 'softInOut'); to(va('head'), 'rotation', 174, 4, 'softInOut');
+look(va, 150, 0, 0); blink(va, 170);
+talk(va, 152, 176);
+bubble('#b2', 150, 196, 26);
+
+// ---------- 3. EL QUE YA LE PUSO NOMBRE (200-300) ----------
+// corte: la vecina ya está a la derecha y saluda al bache, que abre los ojos
+to(va('walker'), 'x', 199, 20); step(va('walker'), 'x', 200, 700);
+limbs(va, 199, { armL: 34, armR: -34 }); limbs(va, 200, { armL: 0, armR: 0 }); to(va('lean'), 'rotation', 200, 0);
+to(va('head'), 'rotation', 200, 0);
+look(va, 200, -7, 5);
+wave(va, 212, 280, 'armR');
+limbs(va, 288, { armR: 0 }, 'softLand');
+to(va('head'), 'rotation', 214, -8, 'softLand'); to(va('head'), 'rotation', 286, 0, 'softInOut');
+talk(va, 222, 250);
+bubble('#b3', 220, 296, 450);
+M.show('#eyes', 200, 300);
+['#eyeL', '#eyeR'].forEach((id, i) => {
+  M.kf(id, 'scaleY', [[0, 0], [232 + i * 2, 0], [240 + i * 2, 1.1, 'whip'], [244 + i * 2, 1, 'softLand'], [266, 1], [268, .1], [271, 1]]); });
+M.kf('#pl', 'x', [[0, 0], [244, 0], [250, 12, 'softLand']]); M.kf('#pr', 'x', [[0, 0], [244, 0], [250, 12, 'softLand']]);
+M.enter('#heart', { at: 258, frames: 10, ease: 'snapSettle', from: { scale: .2, y: 30 } });
+M.kf('#heart', 'y', [[0, 0], [268, 0], [298, -60]]);
+M.hide('#heart', 300);
+
+// ---------- 4. EL QUE SIEMPRE CAE (300-400) ----------
+M.show('#v4-walker', 300, 400);
+to(v4('walker'), 'x', 300, -420); to(v4('walker'), 'x', 340, 372);
+limbs(v4, 300, { armL: 40 });
+for (let f = 308, k = 1; f <= 338; f += 8, k = -k) { limbs(v4, f, { legL: 16 * k, legR: -16 * k, armR: -10 * k }, 'softInOut');
+  to(v4('bob'), 'y', f - 4, -8, 'softLand'); to(v4('bob'), 'y', f, 0, 'gentleIn'); }
+to(v4('head'), 'rotation', 300, 10);
+// cae al bache (recorte en la línea del agua)
+to(v4('squash'), 'scaleY', 340, 1); to(v4('squash'), 'scaleY', 343, 1.08, 'whip');
+to(v4('hop'), 'y', 340, 0); to(v4('hop'), 'y', 344, -20, 'softLand'); to(v4('hop'), 'y', 356, 640, 'gentleIn');
+limbs(v4, 344, { armL: 120, armR: -120, legL: 20, legR: -20 }, 'whip');
+step(v4('eyes'), 'scaleY', 343, 1.25); to(v4('brows'), 'y', 343, -14, 'whip');
+step(v4('mouth'), 'opacity', 343, 0); step(v4('mouthO'), 'opacity', 343, 1);
+to(v4('gsh'), 'scale', 342, 1); to(v4('gsh'), 'scale', 346, 0);
+// sale la mano con el teléfono
+limbs(v4, 360, { armL: 172, armR: -10, legL: 0, legR: 0 });
+to(v4('hop'), 'y', 362, 640); to(v4('hop'), 'y', 372, 470, 'snapSettle'); to(v4('hop'), 'y', 398, 478, 'softInOut');
+to(v4('lean'), 'rotation', 372, 0); to(v4('lean'), 'rotation', 380, -5, 'softInOut'); to(v4('lean'), 'rotation', 388, 4, 'softInOut'); to(v4('lean'), 'rotation', 396, 0, 'softInOut');
+// salpicadura
+for (let i = 0; i < 8; i++) { const a = -Math.PI * (0.15 + 0.7 * i / 7), dist = 140 + (i % 3) * 50;
+  gsap.set('#dr' + i, { x: 552, y: 1470, scale: .7 });
+  M.show('#dr' + i, 352, 378);
+  M.kf('#dr' + i, 'x', [[0, 552], [352, 552], [374, 552 + Math.cos(a) * dist * 1.6]]);
+  M.kf('#dr' + i, 'y', [[0, 1470], [352, 1470], [362, 1470 + Math.sin(a) * dist, 'softLand'], [376, 1480, 'gentleIn']]); }
+for (let i = 0; i < 3; i++) { const f0 = 352 + i * 6;
+  M.kf('#rg' + i, 'scale', [[0, .2], [f0, .2], [f0 + 24, 1.7, 'softLand']]);
+  M.kf('#rg' + i, 'opacity', [[0, 0], [f0, 0], [f0, .9], [f0 + 24, 0, 'softInOut']]); }
+for (let i = 0; i < 3; i++) { const f0 = 362 + i * 9;
+  M.kf('#gl' + i, 'y', [[0, 0], [f0, 0], [f0 + 16, -70 - i * 10]]);
+  M.kf('#gl' + i, 'opacity', [[0, 0], [f0, 0], [f0 + 1, .9], [f0 + 16, 0]]); }
+bubble('#b4', 374, 398, 26);
+
+// ---------- 5. EL QUE LO MIDE Y LO REGISTRA (400-520) ----------
+step(va('walker'), 'x', 400, 760);
+limbs(va, 400, { armL: 0, armR: 0 }); look(va, 400, -7, 6);
+limbs(va, 408, { armR: -50 }, 'softLand');
+M.kf('#largo', 'scaleX', [[0, 0], [412, 0], [430, 1, 'whip']]);
+M.kf('#ancho', 'scaleY', [[0, 0], [436, 0], [448, 1, 'whip']]);
+M.show('#largo', 400, 520); M.show('#ancho', 400, 520);
+M.enter('#lbl-l', { at: 430, frames: 8, ease: 'snapSettle', from: { scale: .3 } }); M.hide('#lbl-l', 520);
+M.enter('#lbl-a', { at: 448, frames: 8, ease: 'snapSettle', from: { scale: .3 } }); M.hide('#lbl-a', 520);
+limbs(va, 452, { armR: 0, armL: 64 }, 'softLand');
+M.kf('#flash', 'opacity', [[0, 0], [460, 0], [461, .8], [468, 0, 'softLand']]);
+M.enter('#reg', { at: 474, frames: 10, ease: 'snapSettle', from: { scale: .3, y: 30 } }); M.hide('#reg', 520);
+limbs(va, 476, { armL: 150 }, 'whip'); limbs(va, 484, { armL: 120 }, 'softInOut'); limbs(va, 492, { armL: 150 }, 'softInOut'); limbs(va, 504, { armL: 0 }, 'softLand');
+to(va('hop'), 'y', 474, 0); to(va('hop'), 'y', 480, -30, 'softLand'); to(va('hop'), 'y', 488, 0, 'gentleIn');
+blink(va, 500);
+// el vecino le echa aguas mientras ella mide (consejo, ronda 3)
+M.show('#f1-walker', 400, 520);
+step(f1('walker'), 'x', 400, -40); step(f1('depth'), 'y', 400, 150); step(f1('lean'), 'rotation', 400, 0); step(f1('eyes'), 'scaleY', 400, 1);
+limbs(f1, 400, { legL: 0, legR: 0, armL: 0, armR: 0 });
+look(f1, 402, -7, 0); to(f1('head'), 'rotation', 402, -6, 'softLand');
+// él vigila la calle: brazo libre arriba, la cinta abajo y la mirada hacia afuera; ella mide
+limbs(f1, 410, { armL: 150 }, 'whip'); limbs(f1, 418, { armL: 125 }, 'softInOut'); limbs(f1, 426, { armL: 150 }, 'softInOut');
+limbs(f1, 440, { armL: 100 }, 'softInOut');
+talk(f1, 410, 428); bubble('#bag', 408, 472, 26);
+look(f1, 440, -4, 2); to(f1('head'), 'rotation', 440, -3, 'softInOut');
+look(f1, 466, -7, 0); to(f1('head'), 'rotation', 466, -7, 'softInOut');
+look(f1, 492, -5, 1); to(f1('head'), 'rotation', 492, -4, 'softInOut');
+limbs(f1, 500, { armL: 110 }, 'softInOut'); blink(f1, 480);
+
+// ---------- CIERRE (520-750) ----------
+to(va('walker'), 'x', 519, 760); step(va('walker'), 'x', 520, 600);
+step(f1('walker'), 'x', 520, 180);
+step(f1('depth'), 'y', 520, 0); step(f1('head'), 'rotation', 520, 0);
+step(f1('eyes'), 'scaleY', 519, 1);
+step(f1('armR'), 'rotation', 520, 0); step(f1('armL'), 'rotation', 520, 0);
+M.show('#f1-walker', 520);
+look(f1, 520, 6, 0); look(va, 504, 0, 0); look(va, 560, -6, 0);
+wave(va, 584, 670, 'armL'); limbs(va, 680, { armL: 0 }, 'softLand');
+wave(f1, 610, 664, 'armR'); limbs(f1, 676, { armR: 0 }, 'softLand');
+talk(va, 590, 624);
+breathe(va, 520, 686); breathe(f1, 520, 686);
+blink(f1, 580); blink(va, 640); blink(f1, 668);
+M.kf('#scrim', 'opacity', [[0, 0], [520, 0], [540, 1, 'softInOut']]);
+M.enter('#k', { at: 524, frames: 10, ease: 'snapSettle', from: { y: -30, scale: .8 } });
+M.enter('#que', { at: 528, frames: 12, ease: 'snapSettle', from: { y: 40 } });
+M.enter('#gan', { at: 540, frames: 10, ease: 'softLand', from: { y: 30 } });
+M.enter('#cc1', { at: 546, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+M.enter('#cc2', { at: 552, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+M.enter('#cc3', { at: 558, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+M.enter('#cierre', { at: 568, frames: 10, ease: 'softLand', from: { y: 30 } });
+M.enter('#cta', { at: 576, frames: 12, ease: 'snapSettle', from: { y: 40, scale: .8 } });
+M.enter('#segu', { at: 590, frames: 10, ease: 'softLand', from: { y: 20 } });
+M.enter('#brand', { at: 598, frames: 10, ease: 'snapSettle', from: { scale: .7 } });
+M.kf('#cta', 'rotation', [[0, 0], [640, 0], [644, -2, 'softInOut'], [648, 2, 'softInOut'], [652, 0, 'softLand']]);
+bubble('#b6', 588, null, 430);
+
+// ---------- textos y cámara ----------
+gsap.set('#hook', { transformOrigin: '0% 50%' }); M.kf('#hook', 'scale', [[0, 1.05], [8, 1, 'softLand']]);
+M.enter('#bchip', { at: 4, frames: 9, ease: 'snapSettle', from: { x: -60, scale: .8 } }); M.exit('#bchip', { at: 518, frames: 6, ease: 'accelExit', to: { y: -30 }, hide: true });
+M.show('#tcone', 400, 520); M.enter('#safe', { at: 410, frames: 10, ease: 'snapSettle', from: { y: 20, scale: .8 } }); M.hide('#safe', 520);
+M.exit('#hook', { at: 520, frames: 8, ease: 'accelExit', to: { y: -40 }, hide: true });
+CUT.slice(0, 5).forEach((f, i) => { const id = '#t' + (i + 1);
+  M.enter(id, { at: f + (i === 0 ? 8 : 2), frames: 10, ease: 'snapSettle', from: { x: -160, scale: .85 } });
+  M.exit(id, { at: CUT[i + 1] - 1, frames: 1, ease: 'accelExit', to: {}, hide: true }); });
+M.camera('#cam', [[0, { scale: .9, x: 0, y: -130 }],
+  [99, { scale: .94, x: 0, y: -140 }], [100, { scale: .9, x: 0, y: -130 }],
+  [199, { scale: .94, x: -10, y: -140 }], [200, { scale: .92, x: 0, y: -135 }],
+  [299, { scale: .98, x: 0, y: -150 }], [300, { scale: .9, x: 0, y: -130 }],
+  [399, { scale: .96, x: 0, y: -145 }], [400, { scale: .96, x: -30, y: -150 }],
+  [519, { scale: 1.0, x: -40, y: -160 }], [520, { scale: .72, x: 0, y: 260 }], [690, { scale: .74, x: 0, y: 340 }]], { origin: '540px 1440px' });
+
+flush();
+window.__ready = Motion.loaded().then(() => { if (/selftest/.test(location.search)) Motion.selfTest(M, { samples: 24 }); });
+</script>
+</body>
+</html>
