@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;overflow:hidden}
+  body{font-family:"Inter Display","Inter",sans-serif;color:#F2F6F5}
+  .stage{position:relative;width:1080px;height:1350px;overflow:hidden;
+    background:linear-gradient(180deg,#0F7C86 0%,#0B5F68 55%,#0B4F57 100%)}
+  .glow{position:absolute;inset:0;background:radial-gradient(700px 500px at 85% 8%,rgba(244,183,64,.22),transparent 70%)}
+  svg.city{position:absolute;left:0;top:820px;width:1080px;height:300px}
+  .curb{position:absolute;left:0;top:1110px;width:1080px;height:18px;background:#9FB4B3}
+  .street{position:absolute;left:0;top:1128px;width:1080px;height:222px;background:#1C3035}
+  .kicker{position:absolute;left:72px;top:64px;display:inline-flex;align-items:center;gap:12px;
+    background:#F4B740;color:#061A1F;font-weight:900;font-size:26px;letter-spacing:.08em;padding:12px 22px;border-radius:999px}
+  .kicker .e{font-family:"Noto Color Emoji";letter-spacing:0}
+  h1{position:absolute;left:72px;top:138px;font-weight:900;font-size:76px;line-height:.98;letter-spacing:-.02em}
+  h1 b{color:#F4B740}
+  .p{position:absolute;top:400px;width:440px;height:836px}
+  .p svg{width:100%;height:100%}
+  .lbl{position:absolute;top:1200px;width:440px;text-align:center;font-weight:900;font-size:40px}
+  .lbl small{display:block;font-weight:700;font-size:24px;opacity:.85;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="glow"></div>
+  <svg class="city" viewBox="0 0 1080 300" preserveAspectRatio="none">
+    <path d="M0 130 C120 50 230 60 330 105 C420 50 520 30 640 95 C760 40 900 60 1080 115 L1080 300 L0 300 Z" fill="#0B4F57" opacity=".75"/>
+    <g fill="#0B2A30" opacity=".55">
+      <rect x="0" y="170" width="130" height="130"/><rect x="140" y="140" width="110" height="160"/><rect x="262" y="185" width="150" height="115"/>
+      <rect x="424" y="150" width="120" height="150"/><rect x="556" y="195" width="140" height="105"/><rect x="708" y="160" width="118" height="140"/>
+      <rect x="838" y="180" width="130" height="120"/><rect x="980" y="145" width="100" height="155"/>
+    </g>
+  </svg>
+  <div class="curb"></div><div class="street"></div>
+  <div class="kicker"><span class="e">🚧</span> RED VECINAL · IXTAPALUCA</div>
+  <h1>Así se verían<br><b>nuestros vecinos</b></h1>
+  <div class="p" id="a" style="left:60px"></div>
+  <div class="p" id="b" style="left:580px"></div>
+  <div class="lbl" style="left:60px">Vecina<small>Opción A</small></div>
+  <div class="lbl" style="left:580px">Vecino<small>Opción B</small></div>
+</div>
+<script src="personaje.js"></script>
+<script>
+  document.getElementById('a').innerHTML = personajeSVG({ tipo: 'vecina' });
+  document.getElementById('b').innerHTML = personajeSVG({ tipo: 'vecino' });
+</script>
+</body>
+</html>

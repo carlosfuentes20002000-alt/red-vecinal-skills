@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel POV combi</title>
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="../lib/rv.css">
+<style>
+  #main{background:#0B2A30}
+  #ceil{position:absolute;left:-60px;top:-60px;width:1200px;height:700px;background:linear-gradient(180deg,#061A1F 0%,#0B2A30 70%,#0B4F57 100%)}
+  #ceil::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:16px;background:#0F7C86}
+  #light{position:absolute;left:380px;top:120px;width:320px;height:36px;border-radius:18px;background:#F2F6F5;opacity:.85;box-shadow:0 0 60px 20px rgba(242,246,245,.18)}
+  #rail{position:absolute;left:-40px;top:300px;width:1160px;height:18px;border-radius:9px;background:#9FB4B3;box-shadow:0 6px 0 rgba(6,26,31,.4)}
+  #strap{position:absolute;left:960px;top:300px;width:60px;height:230px;transform-origin:30px 8px}
+  #strap svg{width:100%;height:100%;overflow:visible}
+  #wall{position:absolute;left:-60px;top:560px;width:1200px;height:800px;background:#0F7C86}
+  #win{position:absolute;left:40px;top:580px;width:1000px;height:520px;border-radius:40px;overflow:hidden;background:#0B5F68}
+  #winframe{position:absolute;left:28px;top:568px;width:1024px;height:544px;border-radius:48px;border:14px solid #9FB4B3;box-shadow:inset 0 0 0 4px #7C9998}
+  #pillar{position:absolute;left:516px;top:568px;width:48px;height:544px;background:#9FB4B3;box-shadow:inset -6px 0 0 #7C9998}
+  #osky{position:absolute;inset:0;background:linear-gradient(180deg,#0B5F68 0%,#3B9C9C 45%,#F4B740 100%)}
+  #ocity{position:absolute;left:0;top:40px;width:2400px;height:202px}
+  #otrack{position:absolute;left:0;top:0;width:10px;height:10px}
+  #otrack .abs svg{width:100%;height:100%;display:block;overflow:visible}
+  #back{position:absolute;left:-60px;top:1086px;width:1200px;height:260px;background:#0B4F57;border-radius:40px 40px 0 0;
+    box-shadow:inset 0 14px 0 #0F6A73}
+  #back::after{content:"";position:absolute;left:60px;right:60px;top:70px;height:6px;background:repeating-linear-gradient(90deg,#0F7C86 0 26px,transparent 26px 40px);opacity:.7}
+  #front{position:absolute;left:-60px;top:1290px;width:1200px;height:700px;background:#061A1F;border-radius:60px 60px 0 0;box-shadow:inset 0 16px 0 #0B2A30}
+  #front::after{content:"";position:absolute;left:80px;right:80px;top:60px;height:6px;background:repeating-linear-gradient(90deg,#0B4F57 0 26px,transparent 26px 40px)}
+  #mirror{position:absolute;left:620px;top:208px;width:300px;height:112px;border-radius:26px;background:#061A1F;padding:12px}
+  #mirror .gl{position:absolute;left:12px;top:12px;right:12px;bottom:12px;border-radius:18px;background:linear-gradient(180deg,#5C8E8E,#2E6A70);overflow:hidden}
+  .deye{position:absolute;top:26px;width:46px;height:34px;border-radius:50%;background:#F2F6F5;border:4px solid #061A1F}
+  .deye i{position:absolute;left:14px;top:6px;width:16px;height:16px;border-radius:50%;background:#061A1F}
+  .dbrow{position:absolute;top:12px;width:56px;height:10px;border-radius:5px;background:#061A1F}
+  #mirror .arm{position:absolute;left:136px;top:-40px;width:20px;height:44px;background:#061A1F;border-radius:6px}
+  .pum{position:absolute;font-weight:900;font-size:110px;color:#F4B740;letter-spacing:-.03em;-webkit-text-stroke:10px #061A1F;paint-order:stroke fill;opacity:0;white-space:pre}
+  #tamal{position:absolute;left:0;top:0;width:170px;height:100px;margin:-50px 0 0 -85px}
+  #tamal svg{width:100%;height:100%;overflow:visible}
+  .bub.up .tail{bottom:auto;top:-40px}
+  #info{position:absolute;left:60px;top:420px;width:960px;background:#061A1F;border:6px solid #F4B740;border-radius:34px;padding:26px 34px 30px;
+    color:#F2F6F5;box-shadow:0 14px 0 rgba(6,26,31,.35)}
+  #info .k{font-weight:900;font-size:28px;letter-spacing:.08em;color:#F4B740}
+  #info .h{font-weight:900;font-size:56px;line-height:1.02;letter-spacing:-.02em;margin-top:8px;white-space:pre}
+  #info .r{display:flex;gap:16px;margin-top:20px}
+  #info .r div{flex:1;background:#F2F6F5;color:#061A1F;border-radius:20px;padding:12px 10px;font-weight:900;font-size:34px;text-align:center;white-space:pre;line-height:1.1}
+  #info .r .e{font-size:44px;display:block}
+  #scrim{position:absolute;left:0;top:0;width:1080px;height:1330px;background:linear-gradient(180deg,rgba(6,26,31,.94) 0%,rgba(6,26,31,.9) 84%,rgba(6,26,31,0) 100%);opacity:0}
+  .segu2{position:absolute;left:60px;background:#061A1F;border:5px solid #F4B740;color:#F2F6F5;border-radius:22px;padding:10px 22px 12px;font-weight:900;font-size:34px;letter-spacing:-.01em;white-space:pre;box-shadow:0 8px 0 rgba(6,26,31,.35)}
+  .segu2.big{font-size:38px;line-height:1.18;padding:14px 26px 16px;border-width:6px}
+  .segu2 b{color:#F4B740}
+  .card{height:150px;width:276px}
+  .card .am{font-size:58px}
+</style>
+</head>
+<body>
+<div id="main">
+  <div id="cam"><div id="shake">
+    <div id="wall"></div>
+    <div id="win"><div id="osky"></div><div id="ocity"></div><div id="otrack"></div></div>
+    <div id="winframe"></div><div id="pillar"></div>
+    <div id="ceil"></div>
+    <div id="light"></div>
+    <div id="rail"></div>
+    <div id="strap"><svg viewBox="0 0 60 230"><rect x="22" y="0" width="16" height="150" rx="6" fill="#0B4F57"/><rect x="4" y="140" width="52" height="80" rx="26" fill="none" stroke="#9FB4B3" stroke-width="12"/></svg></div>
+    <div id="mirror"><div class="arm"></div><div class="gl">
+      <div id="dbl" class="dbrow" style="left:62px"></div><div id="dbr" class="dbrow" style="left:158px"></div>
+      <div id="del" class="deye" style="left:66px"><i id="dpl"></i></div><div id="der" class="deye" style="left:162px"><i id="dpr"></i></div></div></div>
+    <div id="back"></div>
+    <div id="va-wrap"></div><div id="vo-wrap"></div>
+    <div id="tamal"></div>
+    <div id="front"></div>
+  </div></div>
+
+  <div id="p1" class="pum" style="left:640px;top:1130px">¡PUM!</div>
+  <div id="p2" class="pum" style="left:90px;top:1150px">¡PUM!</div>
+  <div id="p3" class="pum" style="left:560px;top:1160px">¡PUM!</div>
+  <div id="scrim"></div>
+  <!-- HUD -->
+  <div id="hook" class="hook" style="top:380px;font-size:84px">POV: vas en la combi
+en <b>Ixtapaluca</b> <span class="e">🚐</span></div>
+  <div id="tm" class="bub" style="left:40px;top:780px">¡Mi tamal! <span class="e">😱</span><svg class="tail" style="left:40px"><polygon points="0,0 56,0 6,44"/></svg></div>
+  <div id="bchip" class="chip" style="left:60px;top:562px"><span class="e">🚧</span> Bachetón: premios de $2,000, $1,000 y $500</div>
+  <div id="d1" class="bub dark up" style="left:500px;top:656px">¡Agárrense!<svg class="tail" style="left:300px"><polygon points="0,44 56,44 50,0"/></svg></div>
+  <div id="b1" class="bub" style="left:300px;top:660px">¿Es combi
+o brincolín? <span class="e">😵</span><svg class="tail" style="left:400px"><polygon points="0,0 56,0 50,44"/></svg></div>
+  <div id="b2" class="bub amber" style="left:120px;top:640px">¡Mira ese bache!
+¡Ese gana el Bachetón!<svg class="tail" style="left:30px"><polygon points="0,0 56,0 6,44"/></svg></div>
+  <div id="b3" class="bub" style="left:470px;top:680px">¿El Bachetón?<svg class="tail" style="left:360px"><polygon points="0,0 56,0 50,44"/></svg></div>
+  <div id="info"><div class="k"><span class="e">🚧</span> BACHETÓN IXTAPALUCA 2026</div>
+    <div class="h">Concurso de los 3 baches
+más grandes de Ixtapaluca</div>
+    <div class="r"><div id="i1"><span class="e">📸</span>Foto
+completa</div><div id="i2"><span class="e">📏</span>Foto con
+cinta</div><div id="i3"><span class="e">📲</span>Regístralo
+en la liga</div></div></div>
+  <div id="b5" class="bub dark" style="left:170px;top:660px;font-size:50px">¡Lo mido <b style="color:#F4B740">de día</b> y con
+alguien que me eche aguas! <span class="e">📏</span><svg class="tail" style="left:650px"><polygon points="0,0 56,0 50,44"/></svg></div>
+
+  <div id="k" class="kick" style="top:384px"><span class="e">🚧</span> BACHETÓN IXTAPALUCA 2026</div>
+  <div id="gan" class="line" style="top:452px">Premios para los 3 baches más grandes:</div>
+  <div id="cc1" class="card c1" style="left:60px;top:514px"><div class="pl">1.er lugar</div><div class="am">$2,000</div></div>
+  <div id="cc2" class="card c2" style="left:352px;top:514px"><div class="pl">2.º lugar</div><div class="am">$1,000</div></div>
+  <div id="cc3" class="card c3" style="left:644px;top:514px"><div class="pl">3.er lugar</div><div class="am">$500</div></div>
+  <div id="cierre" class="line" style="top:694px"><span class="e">⏳</span> Cierra: sábado 12 de dic., 11:59 p. m.</div>
+  <div id="cta" class="cta" style="top:760px"><span class="lbl">Toca «Más información»</span>bacheton-ixtapaluca.netlify.app</div>
+  <div id="segu" class="segu2 big" style="top:878px"><span class="e">⚠️</span> Mide <b>de día</b> y <b>lejos de los coches</b>,
+con alguien que te eche aguas <span class="e">👀</span></div>
+  <div id="brand" class="brand" style="left:72px;top:316px"><i>RV</i>RED VECINAL IXTAPALUCA</div>
+  <div id="b6" class="bub amber" style="left:330px;top:1024px">¿Ya tienes tu bache?
+Regístralo <span class="e">👇</span><svg class="tail" style="left:30px"><polygon points="0,0 56,0 6,44"/></svg></div>
+</div>
+
+<script src="../lib/personaje.js"></script>
+<script src="../lib/rv-draw.js"></script>
+<script src="../lib/rv-anim.js"></script>
+<script>
+const N = 700;
+function tamalSVG() {
+  return '<svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M24 22 L2 30 L4 36 L2 42 L24 50 Z" fill="#CDB873" stroke="#0B2A30" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M22 20 C40 12 84 12 102 18 C114 24 114 48 102 54 C84 60 40 60 22 52 C16 46 16 26 22 20 Z" fill="#E3CF8C" stroke="#0B2A30" stroke-width="4"/>' +
+    '<ellipse cx="104" cy="36" rx="9" ry="15" fill="#F4C64F" stroke="#0B2A30" stroke-width="3"/>' +
+    '<path d="M28 26 C50 21 76 21 96 24 M28 46 C50 51 76 51 96 48 M30 36 C52 35 74 35 92 36" stroke="#B39A55" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+}
+// pasos de la combi: velocidad por cuadro (frena para ver el bache gigante y se queda parada)
+function v(f) { if (f < 170) return 14; if (f < 232) { const t = (f - 170) / 62; return 14 * (1 - t * t * (3 - 2 * t)); } return 0; }
+const TX = trackFromSpeed(N, v);
+(function build() {
+  document.getElementById('ocity').innerHTML = citySVG().replace('<svg ', '<svg style="width:100%;height:100%" ');
+  document.getElementById('tamal').innerHTML = tamalSVG();
+  const T = document.getElementById('otrack');
+  const add = (cls, x, y, w, h, html, id) => { const d = document.createElement('div'); d.className = 'abs ' + cls; if (id) d.id = id;
+    d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px'; d.innerHTML = html || ''; T.appendChild(d); return d; };
+  const W = 4800;
+  for (let x = -200; x < W; x += 380) add('house', x, 60, 230, 252, houseSVG());
+  for (let x = 110; x < W; x += 760) add('lamp', x, 70, 104, 240, lampSVG());
+  add('sw', -400, 300, W + 800, 22, '').style.background = '#7C9998';
+  add('cb', -400, 322, W + 800, 8, '').style.background = '#9FB4B3';
+  add('st', -400, 330, W + 800, 200, '').style.background = '#1C3035';
+  for (let x = -300; x < W; x += 260) add('dsh', x, 470, 120, 10, '').style.background = '#F4B740';
+  // baches chicos: pasan por el centro de la ventana (x 500) en los brincos
+  [12, 84, 136].forEach(fb => add('hole', Math.round(405 - TX[fb]), 380, 190, 56, holeSVG(true)));
+  // bache gigante: queda centrado cuando la combi se detiene
+  const gx = Math.round(600 - 330 - TX[232]);
+  add('giant', gx, 326, 660, 196, giantSVG(), 'giant');
+  const dk = add('duckw', gx + 352, 352, 110, 92, '<div id="duck" class="fill duck">' + duckSVG() + '</div>', 'duckw');
+})();
+</script>
+<script src="../runtime/vendor/gsap.min.js"></script>
+<script src="../runtime/motion.js"></script>
+<script>
+const M = Motion.film({ fps: 30, duration: N / 30, width: 1080, height: 1920, clock: 'smooth' });
+document.getElementById('va-wrap').outerHTML = walkerHTML('va');
+document.getElementById('vo-wrap').outerHTML = walkerHTML('vo');
+mountCharacter('va', 'vecina'); mountCharacter('vo', 'vecino');
+document.getElementById('vo-head').insertAdjacentHTML('beforeend', '<g transform="translate(112 4) scale(1.45) rotate(-8 60 35)"><g id="vo-htamal">' + tamalSVG().replace(/<\/?svg[^>]*>/g, '') + '</g></g>');
+const va = rig('va', { x: -20, pup: 4 });
+const vo = rig('vo', { x: 740, pup: -4 });
+gsap.set('.gshadow', { opacity: 0 });
+
+// ---------- recorrido afuera (ventana) ----------
+M.kf('#otrack', 'x', TX.map((x, f) => [f, x]).filter((k, i) => i % 2 === 0 || i === N));
+M.kf('#ocity', 'x', [[0, 0], [N, TX[N] * 0.12]]);
+
+// ---------- vibración + brincos ----------
+const BUMPS = [12, 84, 136];
+(function shake() { const ky = [[0, 0]], kr = [[0, 0]];
+  for (let f = 2; f <= 236; f += 3) {
+    const b = BUMPS.find(x => f >= x - 1 && f < x + 14);
+    if (b != null) continue;
+    const a = 3 * v(f) / 14; ky.push([f, ((f / 3) % 2 ? a : -a), 'softInOut']); }
+  BUMPS.forEach(b => { ky.push([b, 0]); ky.push([b + 3, -46, 'whip']); ky.push([b + 8, 14, 'gentleIn']); ky.push([b + 12, 0, 'softLand']);
+    kr.push([b, 0]); kr.push([b + 3, -1.2, 'whip']); kr.push([b + 8, .8, 'softInOut']); kr.push([b + 12, 0, 'softLand']); });
+  ky.sort((p, q) => p[0] - q[0]); kr.sort((p, q) => p[0] - q[0]);
+  ky.push([236, 0, 'softLand']);
+  // frenón para ver el bache
+  ky.push([200, 0]); kr.push([200, 0]); kr.push([226, 1.4, 'softInOut']); kr.push([236, 0, 'softLand']);
+  ky.sort((p, q) => p[0] - q[0]); kr.sort((p, q) => p[0] - q[0]);
+  const dedupe = a => a.filter((k, i) => i === 0 || k[0] !== a[i - 1][0] || true);
+  M.kf('#shake', 'y', dedupe(ky)); M.kf('#shake', 'rotation', kr);
+})();
+gsap.set('#shake', { transformOrigin: '540px 1300px' });
+// el asa se columpia
+(function strap() { const k = [[0, 0]];
+  for (let f = 4; f < 170; f += 10) k.push([f, (f / 10 % 2 < 1 ? 5 : -5), 'softInOut']);
+  BUMPS.forEach(b => { k.push([b + 2, 0]); k.push([b + 6, 26, 'whip']); k.push([b + 14, -16, 'softInOut']); k.push([b + 22, 8, 'softInOut']); });
+  k.push([200, 0]); k.push([226, -24, 'softInOut']); k.push([240, 10, 'softInOut']); k.push([254, -4, 'softInOut']); k.push([266, 0, 'softLand']);
+  const m = new Map(); k.forEach(x => m.set(x[0], x)); const kk = [...m.values()].sort((p, q) => p[0] - q[0]);
+  // quitar oscilaciones que caen dentro de un brinco
+  const out = kk.filter(x => !BUMPS.some(b => x[0] > b && x[0] < b + 24 && ![b + 2, b + 6, b + 14, b + 22].includes(x[0])));
+  M.kf('#strap', 'rotation', out); })();
+BUMPS.forEach((b, i) => { hop(va, b + 1, b + 6, b + 12, 46); hop(vo, b + 2, b + 7, b + 13, 52);
+  const id = '#p' + (i + 1);
+  M.kf(id, 'opacity', [[0, 0], [b + 2, 0], [b + 3, 1], [b + 16, 1], [b + 22, 0, 'softInOut']]);
+  M.kf(id, 'scale', [[0, .3], [b + 2, .3], [b + 8, 1.1, 'whip'], [b + 12, 1, 'softLand']]);
+  M.kf(id, 'rotation', [[0, -8 + i * 8], [N, -8 + i * 8]]); });
+
+// ---------- tamal volador (cuadros 13-44) ----------
+gsap.set('#tamal', { x: 330, y: 1250 });
+M.show('#tamal', 0, 44);
+M.kf('#tamal', 'x', [[0, 330], [13, 330], [44, 910, 'cruise']]);
+M.kf('#tamal', 'y', [[0, 1250], [13, 1250], [28, 640, 'softLand'], [44, 900, 'gentleIn']]);
+M.kf('#tamal', 'rotation', [[0, -10], [13, -10], [44, 520]]);
+gsap.set('#vo-htamal', { svgOrigin: '60 35' }); P('#vo-htamal', 'opacity', 0); step('#vo-htamal', 'opacity', 44, 1);
+M.kf('#vo-htamal', 'scale', [[0, 1], [44, 1.3], [50, 1, 'softLand']]);
+// reacciones
+look(va, 16, 6, -8); look(vo, 30, -6, -10); look(va, 48, 8, -4);
+step(va('eyes'), 'scaleY', 16, 1.2); step(va('mouth'), 'opacity', 16, 0); step(va('mouthO'), 'opacity', 16, 1);
+to(va('brows'), 'y', 16, -12, 'whip');
+step(vo('eyes'), 'scaleY', 46, .6);    // cara de resignado con el tamal en la cabeza
+to(vo('brows'), 'y', 46, 6, 'softLand');
+step(va('mouth'), 'opacity', 52, 1); step(va('mouthO'), 'opacity', 52, 0); step(va('eyes'), 'scaleY', 52, 1); to(va('brows'), 'y', 56, 0, 'softLand');
+// la vecina se ríe
+to(va('head'), 'rotation', 52, 0); to(va('head'), 'rotation', 58, -6, 'softInOut'); to(va('head'), 'rotation', 64, 4, 'softInOut'); to(va('head'), 'rotation', 70, -4, 'softInOut'); to(va('head'), 'rotation', 78, 0, 'softLand');
+
+// ---------- "¿Es combi o brincolín?" ----------
+step(vo('eyes'), 'scaleY', 90, 1); look(vo, 90, -4, 0);
+talk(vo, 92, 124); bubble('#b1', 92, 150, 430);
+blink(va, 110); look(va, 112, 6, 0);
+// ---------- el bache gigante por la ventana ----------
+look(va, 176, 8, 0); look(vo, 176, -8, 0);
+to(va('head'), 'rotation', 176, 0); to(va('head'), 'rotation', 190, 8, 'softLand');
+to(vo('head'), 'rotation', 176, 0); to(vo('head'), 'rotation', 190, -8, 'softLand');
+step(va('eyes'), 'scaleY', 206, 1.25); to(va('brows'), 'y', 206, -12, 'whip');
+limbs(va, 196, { armR: 0 }); limbs(va, 206, { armR: -112 }, 'whip'); limbs(va, 216, { armR: -100 }, 'softInOut'); limbs(va, 226, { armR: -112 }, 'softInOut');
+to(va('hop'), 'y', 204, 0); to(va('hop'), 'y', 210, -40, 'softLand'); to(va('hop'), 'y', 220, -20, 'softInOut');
+talk(va, 210, 252); bubble('#b2', 208, 262, 50);
+to(vo('head'), 'rotation', 262, 0, 'softInOut'); look(vo, 262, -6, 0);
+talk(vo, 268, 290); bubble('#b3', 266, 300, 390);
+step(va('eyes'), 'scaleY', 262, 1); to(va('brows'), 'y', 262, 0, 'softLand');
+limbs(va, 262, { armR: -112 }); limbs(va, 274, { armR: 0 }, 'softLand');
+to(va('hop'), 'y', 262, -20); to(va('hop'), 'y', 274, 0, 'softLand');
+look(va, 272, 6, 0);
+M.kf('#duck', 'rotation', (function () { const k = [[0, 0]]; for (let f = 6, s = 1; f <= N; f += 14, s = -s) k.push([f, 8 * s, 'softInOut']); return k; })());
+// ---------- tarjeta del Bachetón ----------
+M.enter('#info', { at: 302, frames: 12, ease: 'snapSettle', from: { y: 60, scale: .85 } });
+['#i1', '#i2', '#i3'].forEach((id, i) => M.enter(id, { at: 322 + i * 10, frames: 10, ease: 'snapSettle', from: { scale: .3, y: 20 } }));
+M.exit('#info', { at: 396, frames: 8, ease: 'accelExit', to: { y: -40, scale: .9 }, hide: true });
+talk(va, 304, 380); limbs(va, 306, { armL: 40 }, 'softLand'); limbs(va, 330, { armL: 20 }, 'softInOut'); limbs(va, 350, { armL: 40 }, 'softInOut'); limbs(va, 380, { armL: 0 }, 'softLand');
+blink(vo, 330); to(vo('head'), 'rotation', 340, 6, 'softInOut'); to(vo('head'), 'rotation', 360, -4, 'softInOut'); to(vo('head'), 'rotation', 380, 0, 'softLand');
+hold(vo('walker'), 'x', N);   // el vecino se queda sentado en su lugar (una pista necesita 2 claves)
+// ---------- el vecino saca su cinta (sentado): "Este fin lo mido, de día" ----------
+talk(vo, 402, 452); bubble('#b5', 400, 470, 650);
+to(vo('strip'), 'scaleX', 406, 0); to(vo('strip'), 'scaleX', 418, 1, 'whip'); to(vo('strip'), 'scaleX', 456, 1); to(vo('strip'), 'scaleX', 466, 0, 'softInOut');
+limbs(vo, 404, { armR: 0, armL: 0 }); limbs(vo, 412, { armL: 70 }, 'whip'); limbs(vo, 456, { armL: 70 }); limbs(vo, 466, { armL: 0 }, 'softLand');
+look(vo, 404, -6, 2);
+to(vo('head'), 'rotation', 430, 0); to(vo('head'), 'rotation', 438, 6, 'softInOut'); to(vo('head'), 'rotation', 446, -2, 'softInOut'); to(vo('head'), 'rotation', 454, 0, 'softLand');
+look(va, 420, 8, 0); blink(va, 430);
+to(va('head'), 'rotation', 436, 0); to(va('head'), 'rotation', 442, 6, 'softInOut'); to(va('head'), 'rotation', 450, 0, 'softLand');
+
+// ---------- cierre (440-660) ----------
+M.kf('#scrim', 'opacity', [[0, 0], [470, 0], [488, 1, 'softInOut']]);
+M.enter('#k', { at: 474, frames: 10, ease: 'snapSettle', from: { y: -30, scale: .8 } });
+M.enter('#gan', { at: 482, frames: 10, ease: 'softLand', from: { y: 30 } });
+M.enter('#cc1', { at: 490, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+M.enter('#cc2', { at: 496, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+M.enter('#cc3', { at: 502, frames: 12, ease: 'snapSettle', from: { y: 70, scale: .6 } });
+M.enter('#cierre', { at: 514, frames: 10, ease: 'softLand', from: { y: 30 } });
+M.enter('#cta', { at: 524, frames: 12, ease: 'snapSettle', from: { y: 40, scale: .8 } });
+M.enter('#segu', { at: 538, frames: 10, ease: 'softLand', from: { y: 20 } });
+M.enter('#brand', { at: 548, frames: 10, ease: 'snapSettle', from: { scale: .7 } });
+M.kf('#cta', 'rotation', [[0, 0], [600, 0], [604, -2, 'softInOut'], [608, 2, 'softInOut'], [612, 0, 'softLand']]);
+bubble('#b6', 556, null, 40);
+talk(va, 558, 592); wave(va, 500, 640, 'armL'); wave(vo, 510, 650, 'armR');
+breathe(va, 470, 690); breathe(vo, 470, 690); blink(va, 600); blink(va, 650); blink(vo, 620);
+look(va, 500, 4, -2); look(vo, 500, -4, -2);
+// ---------- textos y cámara ----------
+M.enter('#bchip', { at: 6, frames: 9, ease: 'snapSettle', from: { x: -60, scale: .8 } }); M.exit('#bchip', { at: 172, frames: 8, ease: 'accelExit', to: { y: -40 }, hide: true });
+gsap.set('#hook', { transformOrigin: '0% 50%' }); M.kf('#hook', 'scale', [[0, 1.05], [8, 1, 'softLand']]);
+M.exit('#hook', { at: 170, frames: 9, ease: 'accelExit', to: { y: -60 }, hide: true });
+bubble('#d1', 2, 40, 330); bubble('#tm', 16, 46, 40);
+M.kf('#dbl', 'rotation', [[0, 0], [2, 0], [5, 14, 'whip'], [40, 14], [46, 0, 'softLand'], [200, 0], [204, -10, 'whip'], [262, -10], [268, 0, 'softLand']]);
+M.kf('#dbr', 'rotation', [[0, 0], [2, 0], [5, -14, 'whip'], [40, -14], [46, 0, 'softLand'], [200, 0], [204, 10, 'whip'], [262, 10], [268, 0, 'softLand']]);
+M.kf('#dbl', 'y', [[0, 0], [200, 0], [204, -6, 'whip'], [262, -6], [268, 0, 'softLand']]);
+M.kf('#dbr', 'y', [[0, 0], [200, 0], [204, -6, 'whip'], [262, -6], [268, 0, 'softLand']]);
+M.kf('#dpl', 'x', [[0, 0], [60, 0], [66, -10, 'softLand'], [120, -10], [126, 10, 'softLand'], [200, 10], [206, 0, 'softLand']]);
+M.kf('#dpr', 'x', [[0, 0], [60, 0], [66, -10, 'softLand'], [120, -10], [126, 10, 'softLand'], [200, 10], [206, 0, 'softLand']]);
+M.kf('#del', 'scaleY', [[0, 1], [150, 1], [152, .1], [154, 1], [204, 1], [208, 1.25, 'whip']]);
+M.kf('#der', 'scaleY', [[0, 1], [150, 1], [152, .1], [154, 1], [204, 1], [208, 1.25, 'whip']]);
+M.camera('#cam', [[0, { scale: 1, x: 0, y: 0 }], [170, { scale: 1.02, x: 0, y: -10 }], [236, { scale: 1.12, x: 0, y: -60 }, 'softInOut'],
+  [296, { scale: 1.12, x: 0, y: -60 }], [320, { scale: 1, x: 0, y: 0 }, 'softInOut'], [470, { scale: 1, x: 0, y: 0 }], [500, { scale: .9, x: 0, y: 260 }, 'softInOut'],
+  [700, { scale: .92, x: 0, y: 262 }]], { origin: '540px 900px' });
+
+flush();
+window.__ready = Motion.loaded().then(() => { if (/selftest/.test(location.search)) Motion.selfTest(M, { samples: 24 }); });
+</script>
+</body>
+</html>
